@@ -19,7 +19,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: light; }
+a, button, select, textarea, input, summary { touch-action: manipulation; }
 body {
   margin: 0;
   background: var(--paper) url("img/paper-tile.webp") repeat;

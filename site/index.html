@@ -81,13 +81,13 @@
     <form id="check-form" class="check-form" autocomplete="off">
       <div class="presets" id="presets" role="group" aria-label="Examples"></div>
       <label class="field"><span class="lab" data-i="who"></span>
-        <select id="c-member"></select></label>
+        <select id="c-member" name="member"></select></label>
       <label class="field"><span class="lab" data-i="claim"></span>
-        <select id="c-claim"></select></label>
+        <select id="c-claim" name="claim"></select></label>
       <label class="field wide"><span class="lab" data-i="sentence"></span>
-        <textarea id="c-text" rows="3" maxlength="600"></textarea></label>
+        <textarea id="c-text" name="sentence" rows="3" maxlength="600"></textarea></label>
       <label class="field wide"><span class="lab" data-i="ids"></span>
-        <input id="c-ids" type="text" spellcheck="false" inputmode="text"></label>
+        <input id="c-ids" name="record_ids" type="text" spellcheck="false" inputmode="text" autocapitalize="off" placeholder="e-1103-2, d-1105-m1…"></label>
       <div class="ids-pick" id="ids-pick" aria-label="Records of this week"></div>
       <p><button class="btn" type="submit" id="c-go"><span lang="en">Check this sentence</span><span lang="ko">이 문장 검사하기</span></button></p>
     </form>
@@ -101,7 +101,7 @@
     <p class="lede"><span lang="en">Approving moves a message to a simulated outbox. Nothing leaves this page. Each step is written to a log where every row carries the hash of the one before it.</span><span lang="ko">승인하면 메시지는 모의 발송함으로 이동합니다. 이 페이지 밖으로는 아무것도 나가지 않습니다. 모든 단계는 앞 행의 해시를 담은 기록에 남습니다.</span></p>
   </div>
   <div class="queue-bar">
-    <label class="field inline"><span class="lab" data-i="actingAs"></span><select id="q-member"></select></label>
+    <label class="field inline"><span class="lab" data-i="actingAs"></span><select id="q-member" name="acting_as"></select></label>
     <button type="button" class="btn ghost" id="q-reset"><span lang="en">Start again</span><span lang="ko">처음부터</span></button>
   </div>
   <div class="slips" id="slips"></div>

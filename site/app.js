@@ -6,6 +6,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
+    // record ids and code tokens must survive a browser's page translation
+    if (tag === 'code' || /\brec\b/.test(attrs.class || '')) n.setAttribute('translate', 'no');
     for (const [k, v] of Object.entries(attrs)) {
       if (v === false || v == null) continue;
       if (k === 'class') n.className = v;
@@ -298,6 +300,7 @@
 
   function renderChecker(keep) {
     const c = D.cases[week], u = T();
+    $('#c-text').placeholder = lang === 'ko' ? '에이전트가 쓸 법한 문장을 한 줄 써 보세요…' : 'Write a sentence the agent might write…';
     $('#c-member').replaceChildren(...c.members.map((m) => el('option', { value: m.id, text: `${m.name} · ${m.language === 'ko' ? '한국어' : 'English'}` })));
     $('#c-claim').replaceChildren(...Object.keys(u.claims).map((k) => el('option', { value: k, text: u.claims[k] })));
     const pr = $('#presets');
@@ -403,7 +406,7 @@
       m.append(ev);
       if (it.status === 'pending') {
         if (Q.declining === it.id) {
-          const inp = el('input', { type: 'text', 'aria-label': u.reason, placeholder: u.reason, maxlength: 120 });
+          const inp = el('input', { type: 'text', 'aria-label': u.reason, placeholder: `${u.reason}…`, maxlength: 120 });
           m.append(el('div', { class: 'msg-act' }, inp, el('button', { type: 'button', class: 'btn small', onclick: () => { Q.declining = null; qCall({ do: 'decline', id: it.id, reason: inp.value || (lang === 'ko' ? '사유 없음' : 'no reason given') }); } }, u.decline), el('button', { type: 'button', class: 'btn small ghost', onclick: () => { Q.declining = null; renderQueue(); } }, u.cancel)));
         } else {
           m.append(el('div', { class: 'msg-act' },
