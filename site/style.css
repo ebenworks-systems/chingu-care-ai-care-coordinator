@@ -222,6 +222,7 @@ select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px
 .table-scroll { overflow-x: auto; }
 .audit table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.875rem; }
 .audit th { text-align: left; font-weight: 500; color: var(--ink-2); padding: 10px 14px; font-size: 0.8125rem; }
+.audit th, .audit td:first-child { white-space: nowrap; }
 .audit td { padding: 9px 14px; border-top: 1px solid var(--rule); vertical-align: top; }
 .audit td.h { font: 400 0.75rem/1.5 var(--mono); color: var(--ink-2); white-space: nowrap; }
 .audit tr.bad td { background: rgba(196, 97, 58, 0.1); }
