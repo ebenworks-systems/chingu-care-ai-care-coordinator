@@ -95,7 +95,7 @@
     const m = {};
     const med = Object.fromEntries(c.meds.map((x) => [x.id, x]));
     for (const e of c.events) m[e.id] = { t: 'event', ...e };
-    for (const d of c.doses) m[d.id] = { t: 'dose', med: med[d.med], ...d };
+    for (const d of c.doses) m[d.id] = { t: 'dose', ...d, med: med[d.med] };
     for (const p of c.care_plan) m[p.id] = { t: 'plan', ...p };
     for (const a of c.appointments) m[a.id] = { t: 'appt', ...a };
     return m;
