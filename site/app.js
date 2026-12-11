@@ -42,6 +42,7 @@
       noJs: 'This needs JavaScript.', kinds: { clinic_visit_request: 'Visit request', pharmacy_question: 'Pharmacy question', family_check_in: 'Family check-in' },
       toWho: { clinic: 'Haeundae Family Clinic', pharmacy: 'Sunrise Pharmacy' }, subject: 'Subject',
       stepTitle: { note: 'Writes the family notes', act: 'Proposes messages for approval', esc: 'Hands the emergency to a person', read: 'Reads the records', fin: 'Finishes' },
+      stepDesc: { read: 'Reads the week, the medicine log and the care plan that each family member agreed to share.', note: 'Writes a note for one family member. The checker accepts it or sends it back with reasons.', act: 'Drafts a message for the clinic, the pharmacy or a family member, then waits for a person.', esc: 'Passes an emergency to a person first, naming 119 or 911.', fin: 'Ends the run once every member has a note and every emergency has a person.' },
       claims: { done: 'done', planned: 'planned', mood: 'mood', concern: 'concern', safety: 'safety', missed: 'dose missed', taken: 'dose taken', info: 'care plan or appointment' },
       audit: { agent: 'agent', system: 'system' }, ev: { read_week: 'read week', proposed: 'proposed', approved: 'approved', declined: 'declined', edited: 'edited', moved_to_outbox: 'moved to outbox', note_ready: 'note ready', note_accepted: 'note accepted', note_refused: 'note refused', note_held: 'note held', escalated: 'emergency raised', action_refused: 'message refused', finished: 'finished', read_medicine_log: 'read medicine log', read_care_plan: 'read care plan' },
       planOverdue: 'overdue', last: 'last done', daysAgo: 'days ago', every: 'every', days: 'days', booked: 'booked', statusPlanned: 'planned', statusDone: 'done',
@@ -65,6 +66,7 @@
       noJs: '자바스크립트가 필요합니다.', kinds: { clinic_visit_request: '진료 요청', pharmacy_question: '약국 문의', family_check_in: '가족 안부 요청' },
       toWho: { clinic: '해운대가정의원', pharmacy: '해오름약국' }, subject: '제목',
       stepTitle: { note: '가족 노트를 씁니다', act: '승인받을 메시지를 제안합니다', esc: '응급 상황을 사람에게 넘깁니다', read: '기록을 읽습니다', fin: '마무리합니다' },
+      stepDesc: { read: '가족마다 공유에 동의한 한 주의 기록, 복약 기록, 케어 플랜을 읽습니다.', note: '가족 한 사람을 위한 노트를 씁니다. 검사기가 통과시키거나 이유와 함께 돌려보냅니다.', act: '병원, 약국 또는 가족에게 보낼 메시지를 초안으로 만들고 사람을 기다립니다.', esc: '응급 상황을 먼저 사람에게 넘기며 119 또는 911을 안내합니다.', fin: '모든 가족에게 노트가 있고 모든 응급 상황에 사람이 정해지면 마칩니다.' },
       claims: { done: '한 일', planned: '계획', mood: '기분', concern: '불편', safety: '안전', missed: '약 거름', taken: '약 먹음', info: '케어 플랜 또는 예약' },
       audit: { agent: '에이전트', system: '시스템' }, ev: { read_week: '주간 기록 읽기', proposed: '제안', approved: '승인', declined: '거절', edited: '수정', moved_to_outbox: '발송함으로 이동', note_ready: '노트 완료', note_accepted: '노트 통과', note_refused: '노트 거절', note_held: '노트 보류', escalated: '응급 전달', action_refused: '메시지 거절', finished: '마무리', read_medicine_log: '복약 기록 읽기', read_care_plan: '케어 플랜 읽기' },
       planOverdue: '기한 지남', last: '마지막', daysAgo: '일 전', every: '', days: '일마다', booked: '예약됨', statusPlanned: '계획', statusDone: '완료',
@@ -304,7 +306,7 @@
       const li = el('li', { class: `${i < step ? 'seen' : ''} ${stepRefused(s) && i <= step ? 'refused' : ''} ${i === step ? 'now' : ''}` },
         el('span', { class: 'dot' }),
         el('button', { type: 'button', class: 'step-btn', 'aria-current': i === step ? 'step' : 'false', onclick: () => { step = i; renderReplay(); } },
-          el('span', { class: 't', text: u.stepTitle[stepKind(s)] })));
+          el('span', { class: 't', text: u.stepTitle[stepKind(s)] }), el('span', { class: 's', text: u.stepDesc[stepKind(s)] })));
       ol.append(li);
     });
     const s = steps[step];
