@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local settings and keys: never commit these
+.env
+.env.*
+
+# Vercel and editor
+.vercel/
+.DS_Store
+node_modules/
