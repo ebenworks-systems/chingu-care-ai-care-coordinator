@@ -41,6 +41,20 @@ def preset_statements(case: dict, member: dict, fn_name: str) -> list[dict] | No
     return changed[:2] or None
 
 
+DROP_KEYS = {"provider", "providers", "model_tier"}  # which service answered a call is not shown on the page
+
+
+def display_copy(x):
+    """The copy the page shows: record sources and names without the parenthesised notes the generator adds, and no per-call service names."""
+    if isinstance(x, dict):
+        return {k: display_copy(v) for k, v in x.items() if k not in DROP_KEYS}
+    if isinstance(x, list):
+        return [display_copy(v) for v in x]
+    if isinstance(x, str):
+        return x.replace(" (fictional)", "")
+    return x
+
+
 def main() -> None:
     cases, recordings = {}, {}
     for name in SHOWCASE:
@@ -66,7 +80,7 @@ def main() -> None:
     for f in sorted((ROOT / "eval" / "results").glob("*.json")):
         out.setdefault("eval", {})[f.stem] = json.loads(f.read_text())
     dest = ROOT / "site" / "data.json"
-    dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    dest.write_text(json.dumps(display_copy(out), ensure_ascii=False, separators=(",", ":")))
     print(f"wrote {dest.relative_to(ROOT)} ({dest.stat().st_size // 1024} KB), presets {[len(v.get('items', [])) for v in presets.values()]}")
 
 

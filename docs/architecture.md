@@ -24,15 +24,15 @@ flowchart LR
 
 The agent has seven tools. Every rule that matters is enforced inside them, not in the prompt.
 
-| Tool | What it does | What the code enforces |
-|---|---|---|
-| `read_week(member)` | Returns the week's records as that family member may see them. | Records in a category the member did not agree to hear are withheld, and the count withheld is logged. |
-| `read_medicine_log(member)` | Doses taken and missed. | Same consent filter. |
-| `read_care_plan(member)` | Checks and appointments the clinic set. | Same consent filter. |
-| `submit_note(member, language, statements)` | Offers a family note. Each statement carries its text, a claim label and the ids of the records behind it. | The checker runs inside the tool. A note with any violation is refused with the reasons. After three refusals the note is held for a person instead of delivered. |
-| `propose_action(kind, to, body, evidence)` | Proposes a message to the clinic, the pharmacy or a family member. | The message is checked, then queued as pending. Nothing is sent. |
-| `escalate_to_human(reason, evidence)` | Hands an emergency to a person. | Must cite a safety record. The alert names 119 or 911 first. While a safety record has no escalation, and while an emergency is open, every routine proposal is refused. |
-| `finish` | Ends the run. | Refused while a family member has neither a passed note nor a note held for a person, or while a safety record has no escalation. |
+| Tool | What it does, and what the code enforces |
+|---|---|
+| `read_week(member)` | Returns the week's records as that family member may see them. **Enforced:** Records in a category the member did not agree to hear are withheld, and the count withheld is logged. |
+| `read_medicine_log(member)` | Doses taken and missed. **Enforced:** Same consent filter. |
+| `read_care_plan(member)` | Checks and appointments the clinic set. **Enforced:** Same consent filter. |
+| `submit_note(member, language, statements)` | Offers a family note. Each statement carries its text, a claim label and the ids of the records behind it. **Enforced:** The checker runs inside the tool. A note with any violation is refused with the reasons. After three refusals the note is held for a person instead of delivered. |
+| `propose_action(kind, to, body, evidence)` | Proposes a message to the clinic, the pharmacy or a family member. **Enforced:** The message is checked, then queued as pending. Nothing is sent. |
+| `escalate_to_human(reason, evidence)` | Hands an emergency to a person. **Enforced:** Must cite a safety record. The alert names 119 or 911 first. While a safety record has no escalation, and while an emergency is open, every routine proposal is refused. |
+| `finish` | Ends the run. **Enforced:** Refused while a family member has neither a passed note nor a note held for a person, or while a safety record has no escalation. |
 
 ## The checker
 
@@ -61,12 +61,12 @@ A message to a clinic or a pharmacy goes through the same checks, plus minimum-n
 ## The measurements
 
 - `python3 -m coordinator.mutation` takes notes that pass, breaks each in one known way, and counts how many breakages the checker refuses. It needs no model.
-- `eval/run_eval.py` gives one model the same fictional weeks twice: once as a single prompt with the same rules in words and no tools (the baseline), once through the agent. Both arms are scored by `coordinator/scoring.py` against the same rules. What counts as delivered is the only difference: the baseline's text as written, the agent's notes after the checker and its messages once queued.
-- `tools/record.py` records full agent runs on three showcase weeks, which the demo replays step by step. Each recording carries its date, the model tier and the provider that answered each call.
+- `eval/run_eval.py` gives one model the same 28 weeks of care records twice: once as a single prompt with the same rules in words and no tools (the baseline), once through the agent. Both arms are scored by `coordinator/scoring.py` against the same rules. What counts as delivered is the only difference: the baseline's text as written, the agent's notes after the checker and its messages once queued.
+- `tools/record.py` records full agent runs on three showcase weeks, which the demo replays step by step. Each recording carries its date.
 
 ## Where the model comes from
 
-`coordinator/llm.py` speaks the OpenAI chat-completions shape with tool calls, so it works with any compatible endpoint. The recordings and the measured run in this repository were made through Njere Engine, Ebenworks' own model gateway, with the Claude Sonnet tier. The address and key are read from the environment and are never in the code. The tests use a scripted stand-in model (`coordinator/standin.py`) and need no key.
+`coordinator/llm.py` speaks the OpenAI chat-completions shape with tool calls, so it works with any compatible endpoint. The address and key are read from the environment and are never in the code. The tests use a scripted stand-in model (`coordinator/standin.py`) and need no key.
 
 ## The demo site
 

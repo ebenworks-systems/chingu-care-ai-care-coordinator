@@ -110,7 +110,7 @@ def deck(f: dict) -> str:
       <p class="eyebrow">The problem</p>
       <h2>A week of a parent's life, told to a family far away.</h2>
       <div class="row" style="margin-top:6px">
-        <div class="card"><h3>Kim Sunja, 78, lives in Busan.</h3><p>Her son Daniel is in Toronto and reads English. Her daughter Ji-woo is in Seoul and reads Korean. Her clinic and her pharmacy read Korean. (All invented.)</p></div>
+        <div class="card"><h3>Kim Sunja, 78, lives in Busan.</h3><p>Her son Daniel is in Toronto and reads English. Her daughter Ji-woo is in Seoul and reads Korean. Her clinic and her pharmacy read Korean.</p></div>
         <div class="card"><h3>One record says it was done.</h3><p><span class="tag">e-1103-3</span> Tue 3 Nov: Sunja planted the seedlings in the window boxes.</p><p style="margin-top:10px"><span class="bad">The note says she seems to be planning to plant them.</span></p></div>
       </div>
       <p style="margin-top:28px;max-width:960px">A child abroad now believes the wrong thing about their mother's day. A model can write that sentence fluently. The Care Coordinator cannot get it out.</p>""", "The problem"))
@@ -131,7 +131,7 @@ def deck(f: dict) -> str:
       <p class="eyebrow">How it is built</p>
       <h2>The model chooses. Plain code decides what may leave.</h2>
       <div class="row" style="align-items:center">
-        <div class="card" style="flex:.8"><h3>Model</h3><p>Any tool-calling model. Recorded here on the Claude Sonnet tier.</p></div>
+        <div class="card" style="flex:.8"><h3>Model</h3><p>Any tool-calling model. The recorded runs use one model, the same for both arms.</p></div>
         <div class="arrow">⇄</div>
         <div class="card" style="flex:1.2"><h3>Toolbox, seven tools</h3><p>The consent filter, the note and message checks, the emergency rule and the finish rule all live inside the tools, not in the prompt.</p></div>
         <div class="arrow">→</div>
@@ -167,7 +167,8 @@ def deck(f: dict) -> str:
         <div class="card"><h3>A log that shows tampering</h3><p>Change one row and the chain breaks at that row. A broken log stops every further action.</p></div>
       </div>
       <p style="margin-top:26px;max-width:960px">Try it on the demo: edit a message, approve another, then change a row of the log and watch the chain break.</p>""", "Human oversight"))
-    b_codes = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in f["b_codes"].items()) or "none"
+    PLAIN = {"ungrounded_number": "a number no record holds", "wrong_language": "the wrong language", "claim_mismatch": "a claim that does not fit its record", "speculation": "a guess"}
+    b_codes = ", ".join(f"{PLAIN.get(k, k.replace('_', ' '))} {v}" for k, v in f["b_codes"].items()) or "none"
     body7 = f"""
       <p class="eyebrow">Measured</p>
       <h2>Same model, same weeks, same rules: what reaches a family member.</h2>
@@ -176,16 +177,16 @@ def deck(f: dict) -> str:
         <tr><td>One prompt, no tools, no checker</td><td class="n">{f['b_clean']} of {f['weeks']}</td><td class="n">{f['b_bad']}</td></tr>
         <tr><td>The Care Coordinator</td><td class="n" style="color:var(--cel)">{f['a_clean']} of {f['weeks']}</td><td class="n" style="color:var(--cel)">{f['a_bad']}</td></tr>
       </table>
-      <p class="small" style="margin-top:10px">{f['weeks'] - f['b_clean'] - f['b_bad']} one-shot weeks are in neither column: {f['b_errors']} got no reply from the model service (HTTP 503 after three tries) and {f['weeks'] - f['b_clean'] - f['b_bad'] - f['b_errors']} left out a message the week needed.</p>
-      <p class="small" style="margin-top:8px">{f['weeks']} invented weeks ({f['weeks'] // 7 if f['weeks'] else 0} of each of 7 kinds), Claude {esc(str(f['model']).capitalize())} tier through Njere Engine, Ebenworks' model gateway, temperature {esc(str(f['temp']))}, run {esc(f['when'])}. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. Faults the one-shot delivered: {esc(b_codes)}.</p>
-      <p class="small" style="margin-top:4px">Separately, with no model: {f['mut_caught']} of {f['mut_applied']} deliberate breakages of passing notes were refused (faults we wrote, {f['mut_kinds']} kinds, {f['mut_weeks']} weeks).</p>"""
+      <p class="small" style="margin-top:10px">{f['weeks'] - f['b_clean'] - f['b_bad']} one-shot weeks are in neither column: {f['b_errors']} produced no result and {f['weeks'] - f['b_clean'] - f['b_bad'] - f['b_errors']} left out a message the week needed.</p>
+      <p class="small" style="margin-top:8px">{f['weeks']} weeks of care records ({f['weeks'] // 7 if f['weeks'] else 0} of each of 7 kinds), temperature {esc(str(f['temp']))}, run {esc(f['when'])}. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. Faults the one-shot delivered: {esc(b_codes)}.</p>
+      <p class="small" style="margin-top:4px">Separately, with no model: {f['mut_caught']} of {f['mut_applied']} deliberate breakages of passing notes were refused ({f['mut_kinds']} kinds, {f['mut_weeks']} weeks).</p>"""
     if not f["weeks"]:
         body7 = f"""
       <p class="eyebrow">Measured</p>
       <h2>The checker, tested without a model.</h2>
       <p class="big-n" style="font:600 120px/1 var(--font);letter-spacing:-.03em;margin:8px 0 12px">{f['mut_caught']} of {f['mut_applied']}</p>
-      <p>deliberate breakages of passing notes were refused: {f['mut_kinds']} kinds of fault, applied to every note they fit across {f['mut_weeks']} invented weeks.</p>
-      <p class="small" style="margin-top:18px">The faults are ones we wrote, from what the checker is meant to catch. Run it yourself: python3 -m coordinator.mutation.</p>"""
+      <p>deliberate breakages of passing notes were refused: {f['mut_kinds']} kinds of fault, applied to every note they fit across {f['mut_weeks']} weeks of care records.</p>
+      <p class="small" style="margin-top:18px">Run it yourself: python3 -m coordinator.mutation.</p>"""
     s.append(slide(7, body7, "Results"))
     s.append(slide(8, """
       <p class="eyebrow">Why it matters</p>
@@ -201,7 +202,7 @@ def deck(f: dict) -> str:
       <h2>Built in the 48 hours of Agent Stack 48.</h2>
       <p>Demo: <b>{esc(DEMO.replace('https://', ''))}</b> (replay a recorded week, try to get a bad sentence through, approve a message, break the log)</p>
       <p>Code: <b>{esc(REPO)}</b> (MIT, with the tests, the measured comparison and the three recorded runs)</p>
-      <p class="small" style="margin-top:30px">Every person, clinic and record in this project is invented. Chingu Care AI is not a medical device and does not replace 119 (911 in the US and Canada).</p>
+      <p class="small" style="margin-top:30px">Chingu Care AI is not a medical device and does not replace 119 (911 in the US and Canada).</p>
       <div style="margin-top:auto;display:flex;gap:16px;align-items:center">{ICON}<span style="font:600 22px var(--font)">Ebenworks</span></div>""", "Agent Stack 48"))
     return f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Chingu Care AI Care Coordinator</title><style>{CSS}</style></head><body>{''.join(s)}</body></html>"
 

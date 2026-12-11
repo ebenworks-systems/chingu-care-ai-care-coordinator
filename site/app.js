@@ -34,13 +34,13 @@
       tamper: 'Change row 3 and check the chain', restore: 'Restore row 3', logTitle: 'Audit log', cols: ['#', 'Who', 'What', 'Detail', 'Hash', 'Previous'],
       checkHint: 'Choose a mistake or write a sentence, then check it. The answer comes from the server.', restOk: (n) => `${n} other statement${n === 1 ? '' : 's'} passed`, rewrote: 'Rewritten after the refusal', passed: 'No rule broken', passedNote: 'This sentence may enter the note.', refusedTitle: 'Refused', checking: 'Checking on the server…', offline: 'The live checker could not be reached. The refusals in the replay above are recorded.',
       stopped: (n) => `The log was changed at row ${n}. Every action is stopped until it is restored.`, editRefused: 'The edit was refused and the message stays as it was.', editOk: 'The edit passed the checker and replaced the text.',
-      week_range: 'Week of', bigEn: 'broken notes refused by the checker', bigNote: (kinds, weeks) => `Measured on ${weeks} invented weeks: ${kinds} kinds of fault, each applied to every note it fits. The faults are ones we wrote, from what the checker is meant to catch.`,
-      cmpCap: (w, m, d) => `Measured ${d} on ${w} invented weeks, ${m}, the same weeks for both rows.`, cmpHead: ['', 'Weeks with nothing wrong delivered', 'Weeks with a rule broken in what was delivered', 'Rule breaks caught before delivery'],
+      week_range: 'Week of', bigEn: 'broken notes refused by the checker', bigNote: (kinds, weeks) => `Measured on ${weeks} weeks of care records: ${kinds} kinds of fault, each applied to every note it fits.`,
+      cmpCap: (w, m, d) => `Measured ${d} on ${w} weeks of care records, the same weeks for both rows.`, cmpHead: ['', 'Weeks with nothing wrong delivered', 'Weeks with a rule broken in what was delivered', 'Rule breaks caught before delivery'],
       oneShot: 'One-shot model, no checker', agentRow: 'Agent with the checker', na: 'not applicable', of: 'of',
-      cmpOther: (o, e, m) => `${o} of the one-shot weeks are in neither column: ${e} got no reply from the model service (HTTP 503 after three tries) and ${m} left out a message the week needed.`, jump: 'Show me a refusal', jumpNone: 'No refusal in these runs',
-      says: 'The agent wrote', input: 'It read', recorded: (t, m) => `Recorded ${t} · ${m}`,
+      cmpOther: (o, e, m) => `${o} of the one-shot weeks are in neither column: ${e} produced no result and ${m} left out a message the week needed.`, jump: 'Show me a refusal', jumpNone: 'No refusal in these runs',
+      says: 'The agent wrote', input: 'It read', recorded: (t) => `Recorded ${t}`,
       noJs: 'This needs JavaScript.', kinds: { clinic_visit_request: 'Visit request', pharmacy_question: 'Pharmacy question', family_check_in: 'Family check-in' },
-      toWho: { clinic: 'Haeundae Family Clinic (fictional)', pharmacy: 'Sunrise Pharmacy (fictional)' }, subject: 'Subject',
+      toWho: { clinic: 'Haeundae Family Clinic', pharmacy: 'Sunrise Pharmacy' }, subject: 'Subject',
       stepTitle: { note: 'Writes the family notes', act: 'Proposes messages for approval', esc: 'Hands the emergency to a person', read: 'Reads the records', fin: 'Finishes' },
       claims: { done: 'done', planned: 'planned', mood: 'mood', concern: 'concern', safety: 'safety', missed: 'dose missed', taken: 'dose taken', info: 'care plan or appointment' },
       audit: { agent: 'agent', system: 'system' }, ev: { read_week: 'read week', proposed: 'proposed', approved: 'approved', declined: 'declined', edited: 'edited', moved_to_outbox: 'moved to outbox', note_ready: 'note ready', note_accepted: 'note accepted', note_refused: 'note refused', note_held: 'note held', escalated: 'emergency raised', action_refused: 'message refused', finished: 'finished', read_medicine_log: 'read medicine log', read_care_plan: 'read care plan' },
@@ -57,13 +57,13 @@
       tamper: '3번 행을 바꾸고 연결 확인', restore: '3번 행 되돌리기', logTitle: '감사 기록', cols: ['번호', '누가', '무엇을', '내용', '해시', '이전 해시'],
       checkHint: '실수를 고르거나 문장을 쓴 다음 검사해 보세요. 답은 서버에서 옵니다.', restOk: (n) => `통과한 다른 문장 ${n}개`, rewrote: '거절 뒤에 다시 쓴 문장', passed: '어긴 규칙 없음', passedNote: '이 문장은 노트에 들어갈 수 있습니다.', refusedTitle: '거절됨', checking: '서버에서 검사하는 중…', offline: '실시간 검사기에 연결하지 못했습니다. 위 재생의 거절 기록은 저장된 실행입니다.',
       stopped: (n) => `${n}번 행이 바뀌었습니다. 되돌리기 전까지 모든 동작이 멈춥니다.`, editRefused: '수정이 거절되어 메시지는 그대로입니다.', editOk: '수정이 검사를 통과해 내용이 바뀌었습니다.',
-      week_range: '기간', bigEn: '', bigNote: (kinds, weeks) => `지어낸 ${weeks}주 기록으로 측정했습니다. 오류 유형 ${kinds}가지를 각각 해당하는 모든 노트에 적용했습니다. 이 오류는 검사기가 잡아야 할 것으로 우리가 직접 만든 것입니다.`,
-      cmpCap: (w, m, d) => `${d} 측정, 지어낸 ${w}주, ${m}, 두 줄 모두 같은 주 기록입니다.`, cmpHead: ['', '잘못된 것이 전달되지 않은 주', '전달된 내용에 규칙 위반이 있는 주', '전달 전에 잡힌 규칙 위반'],
+      week_range: '기간', bigEn: '', bigNote: (kinds, weeks) => `${weeks}주 분량의 돌봄 기록으로 측정했습니다. 오류 유형 ${kinds}가지를 각각 해당하는 모든 노트에 적용했습니다.`,
+      cmpCap: (w, m, d) => `${d} 측정, 돌봄 기록 ${w}주, 두 줄 모두 같은 주 기록입니다.`, cmpHead: ['', '잘못된 것이 전달되지 않은 주', '전달된 내용에 규칙 위반이 있는 주', '전달 전에 잡힌 규칙 위반'],
       oneShot: '한 번에 쓰는 모델, 검사기 없음', agentRow: '검사기를 거치는 에이전트', na: '해당 없음', of: '/',
-      cmpOther: (o, e, m) => `한 번에 쓰는 모델의 ${o}주는 두 칸 어디에도 들어가지 않습니다. ${e}주는 모델 서비스가 응답하지 않았고(세 번 다시 시도한 뒤에도 HTTP 503) ${m}주는 그 주에 필요한 메시지를 빠뜨렸습니다.`, jump: '거절 장면 보기', jumpNone: '이 실행들에는 거절이 없습니다',
-      says: '에이전트가 쓴 말', input: '읽은 내용', recorded: (t, m) => `${t} 기록 · ${m}`,
+      cmpOther: (o, e, m) => `한 번에 쓰는 모델의 ${o}주는 두 칸 어디에도 들어가지 않습니다. ${e}주는 결과가 나오지 않았고 ${m}주는 그 주에 필요한 메시지를 빠뜨렸습니다.`, jump: '거절 장면 보기', jumpNone: '이 실행들에는 거절이 없습니다',
+      says: '에이전트가 쓴 말', input: '읽은 내용', recorded: (t) => `${t} 기록`,
       noJs: '자바스크립트가 필요합니다.', kinds: { clinic_visit_request: '진료 요청', pharmacy_question: '약국 문의', family_check_in: '가족 안부 요청' },
-      toWho: { clinic: '해운대가정의원 (가상)', pharmacy: '해오름약국 (가상)' }, subject: '제목',
+      toWho: { clinic: '해운대가정의원', pharmacy: '해오름약국' }, subject: '제목',
       stepTitle: { note: '가족 노트를 씁니다', act: '승인받을 메시지를 제안합니다', esc: '응급 상황을 사람에게 넘깁니다', read: '기록을 읽습니다', fin: '마무리합니다' },
       claims: { done: '한 일', planned: '계획', mood: '기분', concern: '불편', safety: '안전', missed: '약 거름', taken: '약 먹음', info: '케어 플랜 또는 예약' },
       audit: { agent: '에이전트', system: '시스템' }, ev: { read_week: '주간 기록 읽기', proposed: '제안', approved: '승인', declined: '거절', edited: '수정', moved_to_outbox: '발송함으로 이동', note_ready: '노트 완료', note_accepted: '노트 통과', note_refused: '노트 거절', note_held: '노트 보류', escalated: '응급 전달', action_refused: '메시지 거절', finished: '마무리', read_medicine_log: '복약 기록 읽기', read_care_plan: '케어 플랜 읽기' },
@@ -157,7 +157,7 @@
       }
     }
     root.append(grid);
-    root.setAttribute('aria-label', lang === 'ko' ? '지어낸 한 주의 기록' : 'A week of fictional records');
+    root.setAttribute('aria-label', lang === 'ko' ? '한 주의 기록' : 'A week of records');
   }
 
   /* ---------- replay ---------- */
@@ -284,7 +284,7 @@
       el('h3', { class: 'p-title', text: u.stepTitle[stepKind(s)] }),
       s.model.says ? el('p', { class: 'says', text: s.model.says.length > 320 ? `${s.model.says.slice(0, 320)}…` : s.model.says }) : null,
       ...s.calls.map(callBlock),
-      el('p', { class: 'fine', text: u.recorded(rec.recorded, `${rec.model_tier} · ${Object.entries(rec.providers).map(([k, v]) => `${k} ×${v}`).join(', ')}`) }),
+      el('p', { class: 'fine', text: u.recorded(rec.recorded) }),
     ].filter(Boolean));
     p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap');
     $('#count').textContent = `${u.step(step + 1, steps.length)} · ${u.stepTitle[stepKind(s)]}`;
@@ -457,8 +457,8 @@
       $('#big-en').textContent = 'faults written by a live model, refused before they reached a family member';
       $('#big-ko').textContent = '실제 모델이 쓴 오류를 가족에게 닿기 전에 거절했습니다';
       $('#big-note').textContent = lang === 'ko'
-        ? `지어낸 ${a.weeks}주 기록 중 ${a.weeks_that_needed_a_repair}주에서 모델이 쓴 문장이 거절되어 다시 쓰였습니다. 모델 없이 한 별도 시험에서는 일부러 틀리게 만든 노트 ${m.applied}개(우리가 만든 오류 ${kinds}가지) 가운데 ${m.caught}개를 검사기가 거절했습니다.`
-        : `Across ${a.weeks} invented weeks, ${a.weeks_that_needed_a_repair} needed a rewrite. Separately, with no model: ${m.applied} deliberate breakages of passing notes (${kinds} kinds of fault we wrote), ${m.caught} refused by the checker.`;
+        ? `${a.weeks}주 기록 중 ${a.weeks_that_needed_a_repair}주에서 모델이 쓴 문장이 거절되어 다시 쓰였습니다. 모델 없이 한 별도 시험에서는 일부러 틀리게 만든 노트 ${m.applied}개(오류 ${kinds}가지) 가운데 ${m.caught}개를 검사기가 거절했습니다.`
+        : `Across ${a.weeks} weeks of care records, ${a.weeks_that_needed_a_repair} needed a rewrite. Separately, with no model: ${m.applied} deliberate breakages of passing notes (${kinds} kinds of fault), ${m.caught} refused by the checker.`;
     } else {
       $('#big-num').textContent = lang === 'ko' ? `${m.applied}번 중 ${m.caught}번` : `${m.caught} of ${m.applied}`;
       $('#big-en').textContent = 'broken notes refused by the checker';

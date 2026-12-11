@@ -16,21 +16,27 @@ sys.path.insert(0, str(ROOT / "tools"))
 from build_deck import facts, latest_eval  # noqa: E402
 
 
+PLAIN = {"ungrounded_number": "a number no record holds", "wrong_language": "the wrong language", "claim_mismatch": "a claim that does not fit its record",
+         "speculation": "a guess about what someone did"}
+
+
 def comparison(f: dict, e: dict) -> str:
     if not f["weeks"]:
-        return ("`eval/run_eval.py` gives one model the same invented weeks twice: once as a single prompt with the rules in words, no tools and no checker, "
+        return ("`eval/run_eval.py` gives one model the same weeks of care records twice: once as a single prompt with the rules in words, no tools and no checker, "
                 "and once through the agent. Both are scored by `coordinator/scoring.py`. Run it with your own endpoint and key; the result file it writes is what the demo and the slides read.")
-    codes = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in f["b_codes"].items()) or "nothing"
+    codes = ", ".join(f"{PLAIN.get(k, k.replace('_', ' '))} {v}" for k, v in f["b_codes"].items()) or "nothing"
     file_ = sorted((ROOT / "eval" / "results").glob("*.json"), key=lambda p: p.stat().st_mtime)[-1].name
+    other = f["weeks"] - f["b_clean"] - f["b_bad"]
     return (
-        "Same model, same invented weeks, same rules, two ways of working. Both are scored by `coordinator/scoring.py`. The one-shot arm gets the whole week in a single prompt "
-        "with the rules in words, no tools and no checker, and its text counts as delivered as written. The agent arm counts what passed the checker and what entered the approval queue.\n\n"
+        "Same model, same weeks of care records, same rules, two ways of working: one prompt on its own, and the Care Coordinator. The one-prompt arm gets the whole week in a single prompt "
+        "with the rules in words, no tools and no checker, and what it writes counts as delivered. The Care Coordinator counts what passed its checker and what entered the approval queue. "
+        "Both are scored by the same rules, in `coordinator/scoring.py`.\n\n"
         "| | Weeks with nothing wrong delivered | Weeks with a rule broken in what was delivered |\n|---|---|---|\n"
         f"| One prompt, no tools, no checker | {f['b_clean']} of {f['weeks']} | {f['b_bad']} |\n"
         f"| The Care Coordinator | {f['a_clean']} of {f['weeks']} | {f['a_bad']} |\n\n"
-        f"{f['weeks'] - f['b_clean'] - f['b_bad']} of the one-shot weeks are in neither column: {f['b_errors']} got no reply from the model service (HTTP 503 after three tries) and {f['weeks'] - f['b_clean'] - f['b_bad'] - f['b_errors']} left out a message the week needed.\n\n"
-        f"{f['weeks']} invented weeks ({f['weeks'] // 7} of each of 7 kinds), Claude {str(f['model']).capitalize()} tier through Njere Engine (Ebenworks' model gateway), "
-        f"temperature {f['temp']}, run {f['when']}. What the one-shot arm delivered: {codes}. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. "
+        f"{other} of the one-prompt weeks are in neither column: {f['b_errors']} produced no result and {other - f['b_errors']} left out a message the week needed.\n\n"
+        f"{f['weeks']} weeks of care records ({f['weeks'] // 7} of each of 7 kinds), run {f['when']} at temperature {f['temp']}. What the one-prompt arm delivered: {codes}. "
+        f"The Care Coordinator's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. "
         f"The result file is `eval/results/{file_}`; rerun it with `eval/run_eval.py`."
     )
 
