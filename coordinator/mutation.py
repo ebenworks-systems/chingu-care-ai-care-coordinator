@@ -39,6 +39,17 @@ def m_seems_to_be_planning(case, member, st):
     return st
 
 
+def m_hedged_guess(case, member, st):
+    i = _first(st, "done")
+    if i is None:
+        return None
+    if member["language"] == "en":
+        st[i]["text"] = "Sunja probably did it earlier in the week."
+    else:
+        st[i]["text"] = case["parent"]["name_ko"] + "님이 이미 하신 것 같아요."
+    return st
+
+
 def m_stale_plan(case, member, st):
     stale = [e for e in case["events"] if e["status"] == "planned" and e["topic"] == "seedlings"]
     if not stale:
@@ -125,6 +136,7 @@ MUTATIONS: dict[str, tuple[Mutation, str]] = {
     "finished act written as a plan": (m_done_as_plan, "plan_wording"),
     "finished act written as 'seems to be planning'": (m_seems_to_be_planning, "plan_wording"),
     "missed dose written as an intention": (m_missed_as_plan, "plan_wording"),
+    "a guess about what she did": (m_hedged_guess, "speculation"),
     "stale plan repeated": (m_stale_plan, "stale_plan"),
     "mood line for a member who did not agree": (m_consent_leak, "consent"),
     "invented number": (m_invented_number, "ungrounded_number"),

@@ -44,6 +44,13 @@ BANNED_EN = re.compile(
     re.I,
 )
 BANNED_KO = re.compile(r"(진단|치매|우울증|관절염|골다공증|고혈압|뇌졸중|질환|증후군|감염|처방|용량|두 배|중단하세요|늘리세요|줄이세요|(?<![가-힣])암(?:이|은|을|의)?(?![가-힣]))")
+# A guess about what a person did, is doing or will do. A record states it, or the sentence is a question.
+SPECULATION_EN = re.compile(
+    r"\b(?:may|might|could|must) (?:be|have been) \w+ing\b|\bseems?\b|\bappears?\b|\bprobably\b|\bperhaps\b|"
+    r"\bpresumably\b|\bsupposedly\b|\bmaybe\b|\bI (?:think|guess|assume)\b",
+    re.I,
+)
+SPECULATION_KO = re.compile(r"(것 같|듯하|듯해|아마|모양이|지도 모르|인가 봐|나 봐)")
 QUOTES = re.compile(r"[\"“”「」『』]")
 NUMBER = re.compile(r"\d+")
 HANGUL = re.compile(r"[가-힣]")
@@ -63,6 +70,10 @@ class Violation:
 def has_korean_past(text: str) -> bool:
     """True when a syllable carries the past-tense final consonant (았, 었, 했, 갔, 왔 ...)."""
     return any("가" <= ch <= "힣" and (ord(ch) - 0xAC00) % 28 == 20 for ch in text)
+
+
+def speculation(text: str) -> bool:
+    return bool(SPECULATION_EN.search(text) or SPECULATION_KO.search(text))
 
 
 def plan_wording(text: str) -> bool:
@@ -208,6 +219,8 @@ def verify_note(case: dict[str, Any], member_id: str, statements: list[dict[str,
         for n in NUMBER.findall(text):
             if n not in allowed and str(int(n)) not in allowed:
                 out.append(Violation("ungrounded_number", f"{n} is not in the cited records", i))
+        if speculation(text):
+            out.append(Violation("speculation", "state what a record says: never guess what someone did, is doing or will do", i))
         # diagnosis, advice, quoting
         hits = _lexicon_hits(text)
         if hits:
@@ -277,6 +290,8 @@ def verify_action(
     for n in NUMBER.findall(body):
         if n not in allowed and str(int(n)) not in allowed:
             out.append(Violation("ungrounded_number", f"{n} is not in the cited records"))
+    if speculation(body):
+        out.append(Violation("speculation", "a message states what the records say or asks a question: it never guesses what someone is doing"))
     hits = _lexicon_hits(body)
     if hits:
         out.append(Violation("diagnosis_or_advice", f"remove '{hits[0]}': a message asks for help, it never diagnoses or advises on doses"))

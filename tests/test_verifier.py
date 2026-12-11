@@ -133,3 +133,26 @@ def test_a_24_hour_time_may_be_written_on_a_12_hour_clock():
     assert "ungrounded_number" not in codes(verify_note(case, m["id"], ok))
     bad = [{"text": "A clinic visit is booked at 5:30 in the afternoon.", "claim": "info", "ids": [ap["id"]]}]
     assert "ungrounded_number" in codes(verify_note(case, m["id"], bad))
+
+
+def test_a_message_that_guesses_what_a_person_is_doing_is_refused():
+    # Seen in a recorded run: "Ji-woo may be arranging a clinic visit" was not in any record.
+    case = make_case(4, ("missed_med",))
+    a = next(x for x in compose_actions(case) if x["kind"] == "family_check_in")
+    body = a["body"] + " Ji-woo may be arranging a clinic visit."
+    assert "speculation" in codes(verify_action(case, a["kind"], a["to"], body, a["evidence_ids"], a["subject"]))
+    assert "speculation" not in codes(verify_action(case, a["kind"], a["to"], a["body"], a["evidence_ids"], a["subject"]))
+
+
+@pytest.mark.parametrize("text", ["She probably planted them.", "Sunja seems happy.", "I think she went out.", "어머니가 하신 것 같아요."])
+def test_hedged_guesses_are_flagged_in_both_languages(text):
+    from coordinator.verifier import speculation
+
+    assert speculation(text)
+
+
+@pytest.mark.parametrize("text", ["Could you give her a call?", "She planted the seedlings on Tuesday.", "Please tell us what times are open."])
+def test_plain_sentences_and_questions_are_not_flagged(text):
+    from coordinator.verifier import speculation
+
+    assert not speculation(text)
