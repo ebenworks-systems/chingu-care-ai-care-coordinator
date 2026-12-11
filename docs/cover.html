@@ -1,0 +1,52 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><style>
+@import url(../site/fonts/pretendard.css);
+@page { size: 1280px 720px; margin: 0 }
+* { box-sizing: border-box }
+:root { --paper:#f4efe4; --slip:#fbf8f2; --ink:#1c3d52; --ink2:#4a6272; --rule:rgba(28,61,82,.18); --per:#c4613a; --act:#a64b29; --cel:#2b7a6b;
+  --font:"Pretendard Variable","Pretendard",system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; --mono:ui-monospace,Menlo,Consolas,monospace }
+html,body { margin:0; background:var(--paper); color:var(--ink); font:400 24px/1.5 var(--font); font-variant-numeric:tabular-nums }
+.slide { width:1280px; height:720px; padding:64px 80px; position:relative; overflow:hidden; page-break-after:always; break-after:page;
+  background:var(--paper) url(../site/img/paper-tile.webp) repeat; background-size:512px; display:flex; flex-direction:column }
+.slide:last-child { page-break-after:auto; break-after:auto }
+.eyebrow { font:600 16px/1 var(--font); letter-spacing:.08em; text-transform:uppercase; color:var(--act); margin:0 0 18px }
+h1 { font:600 64px/1.06 var(--font); letter-spacing:-.03em; margin:0 }
+h2 { font:600 44px/1.12 var(--font); letter-spacing:-.025em; margin:0 0 26px; max-width:1000px }
+p { margin:0 0 14px; max-width:900px }
+.sub { color:var(--ink2); font-size:22px }
+.foot { position:absolute; left:80px; right:80px; bottom:30px; display:flex; justify-content:space-between; font-size:15px; color:var(--ink2) }
+.mark { width:44px; height:44px }
+.row { display:flex; gap:28px; align-items:stretch }
+.card { background:var(--slip); border:1px solid var(--rule); border-radius:10px; padding:22px 26px; flex:1 }
+.card h3 { font:600 21px/1.2 var(--font); margin:0 0 8px }
+.card p { font-size:19px; line-height:1.5; margin:0 }
+.tag { font:500 15px/1 var(--mono); background:var(--paper); border:1px solid var(--rule); border-radius:4px; padding:3px 7px; color:var(--ink) }
+.bad { text-decoration:line-through; text-decoration-color:var(--per); text-decoration-thickness:2px }
+.step { display:flex; flex-direction:column; gap:6px }
+.step b { font:600 15px/1 var(--mono); color:var(--act) }
+.arrow { align-self:center; font-size:30px; color:var(--ink2) }
+ul.rules { margin:0; padding:0; list-style:none; columns:2; column-gap:44px; font-size:21px; line-height:1.4 }
+ul.rules li { padding:0 0 12px 26px; position:relative; break-inside:avoid }
+ul.rules li::before { content:""; position:absolute; left:0; top:11px; width:12px; height:2px; background:var(--cel) }
+table { border-collapse:collapse; width:100%; font-size:21px }
+th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--rule) }
+th { font:600 15px/1.2 var(--font); text-transform:uppercase; letter-spacing:.06em; color:var(--ink2) }
+td.n { font:600 34px/1 var(--font); letter-spacing:-.02em }
+.small { font-size:16px; color:var(--ink2); line-height:1.45 }
+.big { font:600 150px/0.95 var(--font); letter-spacing:-.04em }
+
+    html,body{width:1920px;height:1080px;margin:0}
+    .cv{width:1920px;height:1080px;padding:96px 120px;display:flex;flex-direction:column;background:var(--paper) url(../site/img/paper-tile.webp) repeat;background-size:512px}
+    .cv h1{font-size:112px;line-height:1.04;max-width:1500px}
+    .strip{margin-top:auto;display:flex;flex-direction:column;gap:14px;max-width:1300px}
+    .line{display:flex;align-items:center;gap:18px;font-size:34px;line-height:1.3;background:var(--slip);border:1px solid var(--rule);border-radius:10px;padding:16px 24px}
+    .line .tag{font-size:22px;padding:5px 10px}
+    .ok{color:var(--cel);font:600 22px var(--mono)}
+    </style></head><body><div class="cv">
+      <div style="display:flex;gap:22px;align-items:center;margin-bottom:46px"><svg style="width:64px;height:64px" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#C4613A"/><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="16" cy="16" r="3.2"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="10.8" opacity=".75"/></g></svg><span style="font:600 34px var(--font)">Chingu Care AI</span><span style="font-size:28px;color:var(--ink2)">Care Coordinator</span></div>
+      <h1>Every sentence is tied to a record, or it does not leave.</h1>
+      <div class="strip">
+        <div class="line"><span class="bad">Sunja seems to be planning to plant the seedlings.</span><span style="margin-left:auto;font:600 22px var(--mono);color:var(--act)">refused</span></div>
+        <div class="line"><span>Sunja planted the seedlings in the window boxes.</span><span class="tag">e-1103-3</span><span class="ok" style="margin-left:auto">passed</span></div>
+      </div>
+      <p style="font-size:26px;color:var(--ink2);margin:36px 0 0">Agent Stack 48 · Specialized AI Agents · Human+Tech Week</p>
+    </div></body></html>
