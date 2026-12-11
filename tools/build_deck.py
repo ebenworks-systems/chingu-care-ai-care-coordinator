@@ -168,7 +168,7 @@ def deck(f: dict) -> str:
       </div>
       <p style="margin-top:26px;max-width:960px">Try it on the demo: edit a message, approve another, then change a row of the log and watch the chain break.</p>""", "Human oversight"))
     b_codes = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in f["b_codes"].items()) or "none"
-    s.append(slide(7, f"""
+    body7 = f"""
       <p class="eyebrow">Measured</p>
       <h2>Same model, same weeks, same rules: what reaches a family member.</h2>
       <table>
@@ -177,7 +177,15 @@ def deck(f: dict) -> str:
         <tr><td>The Care Coordinator</td><td class="n" style="color:var(--cel)">{f['a_clean']} of {f['weeks']}</td><td class="n" style="color:var(--cel)">{f['a_bad']}</td></tr>
       </table>
       <p class="small" style="margin-top:18px">{f['weeks']} invented weeks ({f['weeks'] // 7 if f['weeks'] else 0} of each of 7 kinds), Claude {esc(str(f['model']).capitalize())} tier through Njere Engine, Ebenworks' model gateway, temperature {esc(str(f['temp']))}, run {esc(f['when'])}. Both arms are scored by the same rules; the one-shot text is delivered as written, the agent's notes after the checker. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. Faults the one-shot delivered: {esc(b_codes)}.</p>
-      <p class="small" style="margin-top:6px">Separately, with no model: {f['mut_caught']} of {f['mut_applied']} deliberate breakages of passing notes were refused (faults we wrote, {f['mut_kinds']} kinds, {f['mut_weeks']} weeks).</p>""", "Results"))
+      <p class="small" style="margin-top:6px">Separately, with no model: {f['mut_caught']} of {f['mut_applied']} deliberate breakages of passing notes were refused (faults we wrote, {f['mut_kinds']} kinds, {f['mut_weeks']} weeks).</p>"""
+    if not f["weeks"]:
+        body7 = f"""
+      <p class="eyebrow">Measured</p>
+      <h2>The checker, tested without a model.</h2>
+      <p class="big-n" style="font:600 120px/1 var(--font);letter-spacing:-.03em;margin:8px 0 12px">{f['mut_caught']} of {f['mut_applied']}</p>
+      <p>deliberate breakages of passing notes were refused: {f['mut_kinds']} kinds of fault, applied to every note they fit across {f['mut_weeks']} invented weeks.</p>
+      <p class="small" style="margin-top:18px">The faults are ones we wrote, from what the checker is meant to catch. Run it yourself: python3 -m coordinator.mutation.</p>"""
+    s.append(slide(7, body7, "Results"))
     s.append(slide(8, """
       <p class="eyebrow">Why it matters</p>
       <h2>Access to care starts with a family that is told the truth.</h2>
