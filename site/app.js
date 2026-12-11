@@ -329,6 +329,16 @@
     $('#c-text').dataset.multi = JSON.stringify(p.statements);
   }
 
+  // the same reason raised once per cited record reads as noise: show it once with a count
+  function groupViolations(list) {
+    const groups = new Map();
+    for (const v of list) {
+      const k = `${v.code}|${reason(v)}`;
+      if (groups.has(k)) groups.get(k).n += 1; else groups.set(k, { v, n: 1 });
+    }
+    return [...groups.values()];
+  }
+
   async function runCheck(ev) {
     ev.preventDefault();
     const u = T();
@@ -344,7 +354,7 @@
       const res = await api({ op: 'verify_note', case_id: week, member_id: $('#c-member').value, statements });
       out.replaceChildren(...(res.ok
         ? [el('h3', { class: 'ok', text: u.passed }), el('p', { text: u.passedNote })]
-        : [el('h3', { class: 'no', text: u.refusedTitle }), ...res.violations.map((v) => el('div', { class: 'viol' }, el('span', {}, el('code', { class: 'reason' }, el('code', { text: v.code }))), el('p', { class: 'reason', text: reason(v) })))]));
+        : [el('h3', { class: 'no', text: u.refusedTitle }), ...groupViolations(res.violations).map(({ v, n }) => el('div', { class: 'viol' }, el('span', {}, el('code', { class: 'reason' }, el('code', { text: n > 1 ? `${v.code} ×${n}` : v.code }))), el('p', { class: 'reason', text: reason(v) })))]));
     } catch (e) {
       out.replaceChildren(el('p', { class: 'reason', text: e.data && e.data.error ? e.data.error : u.offline }));
     }

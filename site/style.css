@@ -51,7 +51,7 @@ p { margin: 0; text-wrap: pretty; }
 .lede { color: var(--ink-2); max-width: 62ch; margin-top: 12px; }
 
 /* top bar */
-.top { display: flex; align-items: center; gap: 24px; padding: 18px var(--gutter); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px var(--gutter); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; min-height: 44px; }
 .tile { width: 32px; height: 32px; flex: none; }
 .brand-name { font-weight: 600; letter-spacing: -0.01em; }
@@ -141,7 +141,7 @@ p { margin: 0; text-wrap: pretty; }
 .steps li.refused .dot::after { content: ""; width: 8px; height: 2px; background: #fff; border: 0; transform: none; }
 .steps li.now .dot { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(28, 61, 82, 0.14); }
 
-.panel { background: var(--slip); border: 1px solid var(--rule); border-radius: 10px; padding: clamp(20px, 3vw, 36px); min-height: 420px; box-shadow: 0 1px 2px rgba(28, 61, 82, 0.06), 0 12px 28px -12px rgba(28, 61, 82, 0.18); }
+.panel { background: var(--slip); border: 1px solid var(--rule); border-radius: 10px; padding: clamp(20px, 3vw, 36px); min-height: 420px; box-shadow: 0 1px 2px rgba(28, 61, 82, 0.06), 0 12px 28px -12px rgba(28, 61, 82, 0.18); min-width: 0; overflow-wrap: anywhere; }
 .panel > * + * { margin-top: 20px; }
 .panel.swap { animation: settle 180ms var(--ease-out); }
 @keyframes settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -265,6 +265,7 @@ select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px
   .how-cols { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 560px) {
+  .num { font-size: min(3.25rem, 12.5vw); }
   .brand-sub { display: none; }
   .check-form { grid-template-columns: 1fr; }
   .stepper { flex-wrap: wrap; }
