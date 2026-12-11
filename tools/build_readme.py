@@ -45,6 +45,9 @@ def main() -> None:
     f, e = facts(), latest_eval()
     tests = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()[-1].split()[0]
     t = (ROOT / "tools" / "readme.template.md").read_text()
+    head = (f"On the same {f['weeks']} weeks of care records and the same model, one prompt on its own delivered something that broke a rule in {f['b_bad']} weeks; "
+            f"the Care Coordinator did so in {f['a_bad'] or 'none'}. " if f["weeks"] else "")
+    t = t.replace("{HEADLINE}", head)
     t = t.replace("{COMPARISON}", comparison(f, e))
     for k, v in {"MUT_KINDS": f["mut_kinds"], "MUT_APPLIED": f["mut_applied"], "MUT_WEEKS": f["mut_weeks"], "MUT_CAUGHT": f["mut_caught"], "TESTS": tests}.items():
         t = t.replace("{" + k + "}", str(v))

@@ -2,7 +2,7 @@
 
 **Every sentence is tied to a record, or it does not leave.**
 
-An agent for the family of an older parent who is far away. It reads her week, writes each family member a note in their own language, and drafts messages to her clinic and pharmacy. A checker refuses any sentence the records cannot back, and a person approves every message. This README is for the judges of lablab's Agent Stack 48 and for developers who want to run it. Try it at https://chingu-care-ai-care-coordinator.vercel.app: replay a recorded week, try to get a bad sentence past the checker, approve a message, and break the log to see the chain fail.
+The Care Coordinator reads the week of an older parent who lives far away, writes each family member a note in their own language, and drafts messages to her clinic and pharmacy. A checker refuses any sentence the records cannot back, and a person approves every message. {HEADLINE}This README is for the judges of lablab's Agent Stack 48 and for developers who want to run it. Try it at https://chingu-care-ai-care-coordinator.vercel.app: replay a recorded week, try to get a bad sentence past the checker, approve a message, and break the log to see the chain fail.
 
 It was built for Track 01, Specialized AI Agents, and the Human+Tech Week area on healthspan and human well-being, in the 48-hour window of 12 to 13 December 2026, by Ebenworks. It comes from the world of Chingu Care AI, which talks with older parents in Korean or English and tells their children and grandchildren, at home or abroad, how each day went.
 
