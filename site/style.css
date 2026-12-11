@@ -267,6 +267,23 @@ select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px
   .how-cols { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 560px) {
+  .ledger-days { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 18px; scrollbar-width: none; }
+  .ld-card { flex: 0 0 74%; scroll-snap-align: start; background: var(--slip); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+  .ld-head { font-weight: 600; line-height: 1.3; }
+  .ld-head small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8125rem; }
+  .ld-row { display: grid; gap: 6px; }
+  .ld-lab { font-size: 0.8125rem; color: var(--ink-2); }
+  .ld-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .slips { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; align-items: flex-start; padding-bottom: 14px; }
+  .slips > * { flex: 0 0 88%; scroll-snap-align: start; min-width: 0; }
+  .table-scroll { max-height: 300px; overflow-y: auto; }
+  .audit { margin-top: 20px; }
+  .audit table { min-width: 0; }
+  .audit th:nth-child(2), .audit td:nth-child(2), .audit th:nth-child(6), .audit td:nth-child(6) { display: none; }
+  .audit table { font-size: 0.8125rem; }
+  .audit th, .audit td { padding: 8px 6px; }
+  .audit th:first-child, .audit td:first-child { padding-left: 12px; }
+  .audit td.h { font-size: 0.625rem; padding-right: 10px; }
   .num { font-size: min(3.25rem, 12.5vw); }
   .brand-sub { display: none; }
   .check-form { grid-template-columns: 1fr; }

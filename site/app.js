@@ -30,7 +30,7 @@
       shown: (n) => `${n} records shown`, withheld: (m) => `withheld because they did not agree: ${m}`, taken: 'taken', notTaken: 'not recorded as taken',
       doses: (a, b) => `${a} doses taken, ${b} not recorded`, plan: (n, o) => `${n} items, ${o} overdue`, noQueue: 'The agent proposed no messages in this run.',
       noQueueWhy: 'Nothing here needed a clinic or pharmacy.', emergency: 'An emergency came first. Nothing routine was queued.', approve: 'Approve', edit: 'Edit', decline: 'Decline', save: 'Save edit', cancel: 'Cancel',
-      reason: 'Reason for declining', stampOut: 'Simulated outbox. Nothing was sent.', stampNo: 'Declined', chainOk: 'Chain intact', chainBad: (n) => `Chain broken at row ${n}`,
+      reason: 'Reason for declining', stampOut: 'Approved. In the outbox.', stampNo: 'Declined', chainOk: 'Chain intact', chainBad: (n) => `Chain broken at row ${n}`,
       tamper: 'Change row 3 and check the chain', restore: 'Restore row 3', logTitle: 'Audit log', cols: ['#', 'Who', 'What', 'Detail', 'Hash', 'Previous'],
       checkHint: 'Choose a mistake or write a sentence, then check it. The answer comes from the server.', restOk: (n) => `${n} other statement${n === 1 ? '' : 's'} passed`, rewrote: 'Rewritten after the refusal', passed: 'No rule broken', passedNote: 'This sentence may enter the note.', refusedTitle: 'Refused', checking: 'Checking on the server…', offline: 'The live checker could not be reached. The refusals in the replay above are recorded.',
       stopped: (n) => `The log was changed at row ${n}. Every action is stopped until it is restored.`, editRefused: 'The edit was refused and the message stays as it was.', editOk: 'The edit passed the checker and replaced the text.',
@@ -53,7 +53,7 @@
       shown: (n) => `기록 ${n}건 표시`, withheld: (m) => `동의하지 않아 가린 기록: ${m}`, taken: '복용', notTaken: '복용 기록 없음',
       doses: (a, b) => `복용 ${a}회, 기록 없음 ${b}회`, plan: (n, o) => `항목 ${n}개, 기한 지남 ${o}개`, noQueue: '이 실행에서 에이전트는 메시지를 제안하지 않았습니다.',
       noQueueWhy: '병원이나 약국에 알릴 일이 없었습니다.', emergency: '응급 상황이 먼저였고 일상 메시지는 대기열에 올리지 않았습니다.', approve: '승인', edit: '수정', decline: '거절', save: '수정 저장', cancel: '취소',
-      reason: '거절 사유', stampOut: '모의 발송함. 아무것도 보내지 않았습니다.', stampNo: '거절함', chainOk: '기록 연결 정상', chainBad: (n) => `${n}번 행에서 연결이 끊어짐`,
+      reason: '거절 사유', stampOut: '승인함. 발송함에 담겼습니다.', stampNo: '거절함', chainOk: '기록 연결 정상', chainBad: (n) => `${n}번 행에서 연결이 끊어짐`,
       tamper: '3번 행을 바꾸고 연결 확인', restore: '3번 행 되돌리기', logTitle: '감사 기록', cols: ['번호', '누가', '무엇을', '내용', '해시', '이전 해시'],
       checkHint: '실수를 고르거나 문장을 쓴 다음 검사해 보세요. 답은 서버에서 옵니다.', restOk: (n) => `통과한 다른 문장 ${n}개`, rewrote: '거절 뒤에 다시 쓴 문장', passed: '어긴 규칙 없음', passedNote: '이 문장은 노트에 들어갈 수 있습니다.', refusedTitle: '거절됨', checking: '서버에서 검사하는 중…', offline: '실시간 검사기에 연결하지 못했습니다. 위 재생의 거절 기록은 저장된 실행입니다.',
       stopped: (n) => `${n}번 행이 바뀌었습니다. 되돌리기 전까지 모든 동작이 멈춥니다.`, editRefused: '수정이 거절되어 메시지는 그대로입니다.', editOk: '수정이 검사를 통과해 내용이 바뀌었습니다.',
@@ -131,6 +131,9 @@
   }
 
   /* ---------- hero ledger ---------- */
+  const PHONE = window.matchMedia('(max-width: 560px)');
+  PHONE.addEventListener('change', () => { if (D) renderLedger(); });
+
   function renderLedger() {
     const c = D.cases['tablet-and-knee'];
     const recs = indexRecords(c);
@@ -140,6 +143,32 @@
     const grid = el('div', { class: 'ledger-grid' });
     const start = parts(c.week.start);
     const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(Date.UTC(start.y, start.mo - 1, start.d + i)); return d.toISOString().slice(0, 10); });
+    if (PHONE.matches) {
+      const kinds = [
+        [u.medicine, (d) => c.doses.filter((x) => x.day === d).map((x) => x.id)],
+        [u.daily, (d) => c.events.filter((x) => x.day === d && x.kind === 'activity').map((x) => x.id)],
+        [u.mood, (d) => c.events.filter((x) => x.day === d && x.kind === 'mood').map((x) => x.id)],
+        [u.body, (d) => c.events.filter((x) => x.day === d && x.kind === 'body').map((x) => x.id)],
+      ];
+      const strip = el('div', { class: 'ledger-days' });
+      for (const d of days) {
+        const p = parts(d);
+        const card = el('div', { class: 'ld-card' }, el('div', { class: 'ld-head' }, lang === 'ko' ? DAYS.ko[p.w] : DAYS.en[p.w], el('small', { text: dayName(d) })));
+        for (const [label, pick] of kinds) {
+          const ids = pick(d);
+          if (!ids.length) continue;
+          const line = el('div', { class: 'ld-row' }, el('span', { class: 'ld-lab', text: label }));
+          const chips = el('span', { class: 'ld-chips' });
+          for (const id of ids) chips.append(chip(id, () => root));
+          line.append(chips);
+          card.append(line);
+        }
+        strip.append(card);
+      }
+      root.append(strip);
+      root.setAttribute('aria-label', lang === 'ko' ? '한 주의 기록' : 'A week of records');
+      return;
+    }
     grid.append(el('div', { class: 'lg-head' }, u.week_range === 'Week of' ? 'Week of' : u.week_range, el('small', { text: `${dayName(days[0])} – ${dayName(days[6])}` })));
     for (const d of days) { const p = parts(d); grid.append(el('div', { class: 'lg-head' }, lang === 'ko' ? `${DAYS.ko[p.w]}` : DAYS.en[p.w], el('small', { text: dayName(d) }))); }
     const rows = [
@@ -275,7 +304,7 @@
       const li = el('li', { class: `${i < step ? 'seen' : ''} ${stepRefused(s) && i <= step ? 'refused' : ''} ${i === step ? 'now' : ''}` },
         el('span', { class: 'dot' }),
         el('button', { type: 'button', class: 'step-btn', 'aria-current': i === step ? 'step' : 'false', onclick: () => { step = i; renderReplay(); } },
-          el('span', { class: 't', text: u.stepTitle[stepKind(s)] }), el('span', { class: 's', text: s.calls.map((c) => c.name).filter((x, j, a) => a.indexOf(x) === j).join(' · ') })));
+          el('span', { class: 't', text: u.stepTitle[stepKind(s)] })));
       ol.append(li);
     });
     const s = steps[step];
