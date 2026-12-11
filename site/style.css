@@ -267,6 +267,7 @@ select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px
   .results { grid-template-columns: 1fr; align-items: start; }
   .how-cols { grid-template-columns: 1fr; gap: 28px; }
 }
+.log-more { display: none; margin: 0 20px 14px; }
 @media (max-width: 560px) {
   .ledger-days { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 18px; scrollbar-width: none; }
   .ld-card { flex: 0 0 74%; scroll-snap-align: start; background: var(--slip); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
@@ -277,8 +278,10 @@ select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px
   .ld-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .slips { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; align-items: flex-start; padding-bottom: 14px; }
   .slips > * { flex: 0 0 88%; scroll-snap-align: start; min-width: 0; }
-  .table-scroll { max-height: 300px; overflow-y: auto; }
+  .audit .table-scroll { max-height: 250px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .audit.open .table-scroll { max-height: none; -webkit-mask-image: none; mask-image: none; }
   .audit { margin-top: 20px; }
+  .log-more { display: inline-flex; }
   .audit table { min-width: 0; }
   .audit th:nth-child(2), .audit td:nth-child(2), .audit th:nth-child(6), .audit td:nth-child(6) { display: none; }
   .audit table { font-size: 0.8125rem; }
