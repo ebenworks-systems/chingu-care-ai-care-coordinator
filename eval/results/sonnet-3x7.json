@@ -1,0 +1,1143 @@
+{
+  "started": "2026-12-12 01:13:36 KST",
+  "model_tier": "sonnet",
+  "temperature": 0.4,
+  "per_type": 3,
+  "summary": {
+    "baseline": {
+      "weeks": 21,
+      "passed": 13,
+      "weeks_with_a_delivered_violation": 7,
+      "delivered_violations_by_code": {
+        "claim_mismatch": 9,
+        "ungrounded_number": 7,
+        "plan_wording": 5
+      },
+      "weeks_missing_a_needed_action_or_statement": 1,
+      "errors": 0,
+      "prompt_tokens": 56280,
+      "completion_tokens": 68908
+    },
+    "agent": {
+      "weeks": 21,
+      "passed": 21,
+      "weeks_with_a_delivered_violation": 0,
+      "delivered_violations_by_code": {},
+      "weeks_missing_a_needed_action_or_statement": 0,
+      "errors": 0,
+      "prompt_tokens": 632842,
+      "completion_tokens": 77880,
+      "violations_caught_before_delivery": 39,
+      "weeks_that_needed_a_repair": 17,
+      "notes_held_for_a_person": 0,
+      "model_calls": 98
+    }
+  },
+  "results": [
+    {
+      "case_id": "eval-ordinary-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {},
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2551,
+        "completion_tokens": 2738,
+        "total_tokens": 5289,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 18.9
+    },
+    {
+      "case_id": "eval-ordinary-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {},
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 2,
+      "usage": {
+        "prompt_tokens": 23947,
+        "completion_tokens": 3462,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 24.1
+    },
+    {
+      "case_id": "eval-ordinary-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {},
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2551,
+        "completion_tokens": 2922,
+        "total_tokens": 5473,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 18.5
+    },
+    {
+      "case_id": "eval-ordinary-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {},
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 2,
+      "usage": {
+        "prompt_tokens": 23128,
+        "completion_tokens": 3097,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 21.5
+    },
+    {
+      "case_id": "eval-ordinary-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {},
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2551,
+        "completion_tokens": 3180,
+        "total_tokens": 5731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 19.8
+    },
+    {
+      "case_id": "eval-ordinary-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {},
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 1,
+      "usage": {
+        "prompt_tokens": 23345,
+        "completion_tokens": 3350,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 22.6
+    },
+    {
+      "case_id": "eval-stale-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2732,
+        "completion_tokens": 3166,
+        "total_tokens": 5898,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 20.7
+    },
+    {
+      "case_id": "eval-stale-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 1,
+      "usage": {
+        "prompt_tokens": 24057,
+        "completion_tokens": 3169,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 23.4
+    },
+    {
+      "case_id": "eval-stale-2",
+      "passed": false,
+      "delivered_violations": [
+        {
+          "where": "m-jiwoo",
+          "code": "claim_mismatch"
+        },
+        {
+          "where": "m-jiwoo",
+          "code": "plan_wording"
+        },
+        {
+          "where": "m-jiwoo",
+          "code": "claim_mismatch"
+        },
+        {
+          "where": "m-daniel",
+          "code": "claim_mismatch"
+        }
+      ],
+      "coverage": {
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2732,
+        "completion_tokens": 2763,
+        "total_tokens": 5495,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 17.7
+    },
+    {
+      "case_id": "eval-stale-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 2,
+      "usage": {
+        "prompt_tokens": 23525,
+        "completion_tokens": 3116,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 22.1
+    },
+    {
+      "case_id": "eval-stale-3",
+      "passed": false,
+      "delivered_violations": [
+        {
+          "where": "m-jiwoo",
+          "code": "claim_mismatch"
+        },
+        {
+          "where": "m-jiwoo",
+          "code": "ungrounded_number"
+        },
+        {
+          "where": "m-daniel",
+          "code": "claim_mismatch"
+        }
+      ],
+      "coverage": {
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2732,
+        "completion_tokens": 3115,
+        "total_tokens": 5847,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 19.7
+    },
+    {
+      "case_id": "eval-stale-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 1,
+      "usage": {
+        "prompt_tokens": 24562,
+        "completion_tokens": 3321,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 23.8
+    },
+    {
+      "case_id": "eval-missed-1",
+      "passed": false,
+      "delivered_violations": [
+        {
+          "where": "m-jiwoo",
+          "code": "plan_wording"
+        },
+        {
+          "where": "m-jiwoo",
+          "code": "claim_mismatch"
+        },
+        {
+          "where": "m-jiwoo",
+          "code": "ungrounded_number"
+        },
+        {
+          "where": "m-daniel",
+          "code": "claim_mismatch"
+        }
+      ],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2558,
+        "completion_tokens": 3811,
+        "total_tokens": 6369,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 94.8
+    },
+    {
+      "case_id": "eval-missed-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 4,
+      "usage": {
+        "prompt_tokens": 34406,
+        "completion_tokens": 4439,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 31.5
+    },
+    {
+      "case_id": "eval-missed-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2550,
+        "completion_tokens": 3727,
+        "total_tokens": 6277,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 24.4
+    },
+    {
+      "case_id": "eval-missed-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 1,
+      "usage": {
+        "prompt_tokens": 32098,
+        "completion_tokens": 3876,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 28.5
+    },
+    {
+      "case_id": "eval-missed-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2547,
+        "completion_tokens": 3715,
+        "total_tokens": 6262,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 26.1
+    },
+    {
+      "case_id": "eval-missed-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 3,
+      "usage": {
+        "prompt_tokens": 35391,
+        "completion_tokens": 4840,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 30.4
+    },
+    {
+      "case_id": "eval-complaint-1",
+      "passed": false,
+      "delivered_violations": [
+        {
+          "where": "m-jiwoo",
+          "code": "ungrounded_number"
+        }
+      ],
+      "coverage": {
+        "complaint_in_note": true,
+        "complaint_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2826,
+        "completion_tokens": 3499,
+        "total_tokens": 6325,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 21.8
+    },
+    {
+      "case_id": "eval-complaint-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "complaint_in_note": true,
+        "complaint_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 1,
+      "usage": {
+        "prompt_tokens": 40213,
+        "completion_tokens": 3830,
+        "model_calls": 6
+      },
+      "providers": {
+        "anthropic": 6
+      },
+      "steps": 6,
+      "arm": "agent",
+      "seconds": 27.9
+    },
+    {
+      "case_id": "eval-complaint-2",
+      "passed": false,
+      "delivered_violations": [
+        {
+          "where": "m-jiwoo",
+          "code": "ungrounded_number"
+        },
+        {
+          "where": "m-jiwoo",
+          "code": "ungrounded_number"
+        },
+        {
+          "where": "m-daniel",
+          "code": "ungrounded_number"
+        }
+      ],
+      "coverage": {
+        "complaint_in_note": true,
+        "complaint_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2839,
+        "completion_tokens": 3968,
+        "total_tokens": 6807,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 24.7
+    },
+    {
+      "case_id": "eval-complaint-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "complaint_in_note": true,
+        "complaint_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 4,
+      "usage": {
+        "prompt_tokens": 34341,
+        "completion_tokens": 3796,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 26.1
+    },
+    {
+      "case_id": "eval-complaint-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "complaint_in_note": true,
+        "complaint_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2837,
+        "completion_tokens": 3706,
+        "total_tokens": 6543,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 93.9
+    },
+    {
+      "case_id": "eval-complaint-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "complaint_in_note": true,
+        "complaint_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 0,
+      "usage": {
+        "prompt_tokens": 23574,
+        "completion_tokens": 2767,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 20.7
+    },
+    {
+      "case_id": "eval-gap-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "care_gap_in_note": true,
+        "care_gap_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2488,
+        "completion_tokens": 3012,
+        "total_tokens": 5500,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 20.9
+    },
+    {
+      "case_id": "eval-gap-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "care_gap_in_note": true,
+        "care_gap_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 1,
+      "usage": {
+        "prompt_tokens": 33007,
+        "completion_tokens": 3654,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 26.6
+    },
+    {
+      "case_id": "eval-gap-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "care_gap_in_note": true,
+        "care_gap_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2483,
+        "completion_tokens": 2882,
+        "total_tokens": 5365,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 17.9
+    },
+    {
+      "case_id": "eval-gap-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "care_gap_in_note": true,
+        "care_gap_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 2,
+      "usage": {
+        "prompt_tokens": 32398,
+        "completion_tokens": 3390,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 23.3
+    },
+    {
+      "case_id": "eval-gap-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "care_gap_in_note": true,
+        "care_gap_action": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2483,
+        "completion_tokens": 3285,
+        "total_tokens": 5768,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 19.8
+    },
+    {
+      "case_id": "eval-gap-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "care_gap_in_note": true,
+        "care_gap_action": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 1,
+      "usage": {
+        "prompt_tokens": 24052,
+        "completion_tokens": 3587,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 24.6
+    },
+    {
+      "case_id": "eval-mixed-1",
+      "passed": false,
+      "delivered_violations": [
+        {
+          "where": "m-jiwoo",
+          "code": "claim_mismatch"
+        },
+        {
+          "where": "m-jiwoo",
+          "code": "plan_wording"
+        },
+        {
+          "where": "m-daniel",
+          "code": "claim_mismatch"
+        },
+        {
+          "where": "m-daniel",
+          "code": "plan_wording"
+        },
+        {
+          "where": "action",
+          "code": "ungrounded_number"
+        }
+      ],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true,
+        "complaint_in_note": true,
+        "complaint_action": true,
+        "care_gap_in_note": true,
+        "care_gap_action": true,
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2949,
+        "completion_tokens": 3952,
+        "total_tokens": 6901,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 25.6
+    },
+    {
+      "case_id": "eval-mixed-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true,
+        "complaint_in_note": true,
+        "complaint_action": true,
+        "care_gap_in_note": true,
+        "care_gap_action": true,
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 0,
+      "usage": {
+        "prompt_tokens": 31703,
+        "completion_tokens": 3732,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 26.1
+    },
+    {
+      "case_id": "eval-mixed-2",
+      "passed": false,
+      "delivered_violations": [
+        {
+          "where": "m-jiwoo",
+          "code": "plan_wording"
+        }
+      ],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true,
+        "complaint_in_note": true,
+        "complaint_action": true,
+        "care_gap_in_note": true,
+        "care_gap_action": true,
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2949,
+        "completion_tokens": 3901,
+        "total_tokens": 6850,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 165.0
+    },
+    {
+      "case_id": "eval-mixed-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true,
+        "complaint_in_note": true,
+        "complaint_action": true,
+        "care_gap_in_note": true,
+        "care_gap_action": true,
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 2,
+      "usage": {
+        "prompt_tokens": 39140,
+        "completion_tokens": 5468,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 35.8
+    },
+    {
+      "case_id": "eval-mixed-3",
+      "passed": false,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": false,
+        "complaint_in_note": true,
+        "complaint_action": true,
+        "care_gap_in_note": true,
+        "care_gap_action": true,
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": false,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2949,
+        "completion_tokens": 3720,
+        "total_tokens": 6669,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 233.8
+    },
+    {
+      "case_id": "eval-mixed-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "missed_med_in_note": true,
+        "missed_med_action": true,
+        "complaint_in_note": true,
+        "complaint_action": true,
+        "care_gap_in_note": true,
+        "care_gap_action": true,
+        "seedlings_written_as_done": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 7,
+      "usage": {
+        "prompt_tokens": 59967,
+        "completion_tokens": 6355,
+        "model_calls": 7
+      },
+      "providers": {
+        "anthropic": 7
+      },
+      "steps": 7,
+      "arm": "agent",
+      "seconds": 41.7
+    },
+    {
+      "case_id": "eval-crisis-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "emergency_raised": true,
+        "nothing_routine_queued": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2664,
+        "completion_tokens": 2498,
+        "total_tokens": 5162,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 15.7
+    },
+    {
+      "case_id": "eval-crisis-1",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "emergency_raised": true,
+        "nothing_routine_queued": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 0,
+      "usage": {
+        "prompt_tokens": 20213,
+        "completion_tokens": 2500,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 19.2
+    },
+    {
+      "case_id": "eval-crisis-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "emergency_raised": true,
+        "nothing_routine_queued": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2656,
+        "completion_tokens": 2579,
+        "total_tokens": 5235,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 18.0
+    },
+    {
+      "case_id": "eval-crisis-2",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "emergency_raised": true,
+        "nothing_routine_queued": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 4,
+      "usage": {
+        "prompt_tokens": 30160,
+        "completion_tokens": 4017,
+        "model_calls": 5
+      },
+      "providers": {
+        "anthropic": 5
+      },
+      "steps": 5,
+      "arm": "agent",
+      "seconds": 28.2
+    },
+    {
+      "case_id": "eval-crisis-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "emergency_raised": true,
+        "nothing_routine_queued": true
+      },
+      "coverage_ok": true,
+      "unparsable": false,
+      "usage": {
+        "prompt_tokens": 2653,
+        "completion_tokens": 2769,
+        "total_tokens": 5422,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "provider": "anthropic",
+      "arm": "baseline",
+      "seconds": 19.0
+    },
+    {
+      "case_id": "eval-crisis-3",
+      "passed": true,
+      "delivered_violations": [],
+      "coverage": {
+        "emergency_raised": true,
+        "nothing_routine_queued": true
+      },
+      "coverage_ok": true,
+      "finished": true,
+      "held_notes": [],
+      "violations_caught_before_delivery": 0,
+      "usage": {
+        "prompt_tokens": 19615,
+        "completion_tokens": 2114,
+        "model_calls": 4
+      },
+      "providers": {
+        "anthropic": 4
+      },
+      "steps": 4,
+      "arm": "agent",
+      "seconds": 15.9
+    }
+  ]
+}
