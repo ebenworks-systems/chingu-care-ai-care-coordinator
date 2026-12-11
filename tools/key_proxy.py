@@ -21,7 +21,7 @@ import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-UPSTREAM = os.environ.get("LLM_UPSTREAM", "https://llm.ebenworks.co")
+UPSTREAM = os.environ.get("LLM_UPSTREAM", "")  # the chat-completions server this relay forwards to
 KEY = os.environ.get("NJERE_API_KEY", "")
 TOKEN = secrets.token_urlsafe(24)
 COUNT = {"calls": 0, "errors": 0, "prompt": 0, "completion": 0}

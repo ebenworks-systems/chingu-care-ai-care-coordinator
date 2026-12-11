@@ -36,7 +36,9 @@ class HttpModel:
         timeout: float = 180.0,
         retries: int = 3,
     ) -> None:
-        base = (base_url or os.environ.get("LLM_BASE_URL") or "https://llm.ebenworks.co").rstrip("/")
+        base = (base_url or os.environ.get("LLM_BASE_URL") or "").rstrip("/")
+        if not base:
+            raise ModelError("no model endpoint: set LLM_BASE_URL to an OpenAI-compatible chat-completions server")
         self.url = base + "/chat/completions" if base.endswith("/v1") else base + "/v1/chat/completions"
         self.api_key = api_key or os.environ.get("LLM_API_KEY") or os.environ.get("NJERE_API_KEY") or ""
         self.model = model or os.environ.get("LLM_MODEL") or "sonnet"
