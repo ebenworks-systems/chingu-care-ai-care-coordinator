@@ -32,8 +32,8 @@ class handler(BaseHTTPRequestHandler):
                 return self._send(400, {"error": "a JSON object is expected"})
             result = handle(payload)
             self._send(400 if "error" in result and len(result) <= 2 else 200, result)
-        except (ValueError, json.JSONDecodeError) as err:
-            self._send(400, {"error": str(err)[:200]})
+        except (ValueError, json.JSONDecodeError):
+            self._send(400, {"error": "the request could not be read"})
         except Exception:  # noqa: BLE001
             self._send(500, {"error": "the checker failed on this request"})
 

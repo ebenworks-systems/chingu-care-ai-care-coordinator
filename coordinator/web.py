@@ -67,8 +67,10 @@ def handle(payload: dict[str, Any]) -> dict[str, Any]:
                 violations = queue.edit(item_id, member, str(action.get("body", ""))[:1500])
             else:
                 return {"error": "unknown action"}
-        except (KeyError, ValueError) as err:
-            return {"error": str(err).strip("'")}
+        except KeyError:
+            return {"error": "that message or that family member is not part of this week"}
+        except ValueError:
+            return {"error": "that message has already been decided"}
         return {"items": queue.items, "outbox": queue.outbox, "audit": log.entries, "intact": log.intact(), "violations": violations}
 
     return {"error": "unknown op"}
