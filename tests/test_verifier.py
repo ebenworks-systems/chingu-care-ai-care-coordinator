@@ -123,3 +123,13 @@ def test_tense_helpers():
 
 def test_the_faults_list_matches_the_stand_in():
     assert set(FAULTS) == {"done_as_plan", "stale_plan", "consent_leak", "invented_number"}
+
+
+def test_a_24_hour_time_may_be_written_on_a_12_hour_clock():
+    case = make_case(1)
+    ap = case["appointments"][0]  # 14:30
+    m = case["members"][1]
+    ok = [{"text": "A clinic visit is booked at 2:30 in the afternoon.", "claim": "info", "ids": [ap["id"]]}]
+    assert "ungrounded_number" not in codes(verify_note(case, m["id"], ok))
+    bad = [{"text": "A clinic visit is booked at 5:30 in the afternoon.", "claim": "info", "ids": [ap["id"]]}]
+    assert "ungrounded_number" in codes(verify_note(case, m["id"], bad))

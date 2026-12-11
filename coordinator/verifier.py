@@ -126,6 +126,10 @@ def _allowed_numbers(case: dict[str, Any], recs: Iterable[dict[str, Any]]) -> se
                 allowed.update(NUMBER.findall(str(r[field])))
         if "day" in r:
             days.add(r["day"])
+        if "time" in r:
+            # a 24-hour time may be written on a 12-hour clock: 14:30 is 2 in the afternoon
+            hour = int(str(r["time"]).split(":")[0])
+            allowed.add(str(hour % 12 or 12))
         for f in ("days_since", "every_days"):
             if f in r:
                 allowed.add(str(r[f]))
