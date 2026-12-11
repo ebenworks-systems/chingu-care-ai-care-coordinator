@@ -427,15 +427,27 @@
   /* ---------- results ---------- */
   function renderResults() {
     const u = T(), m = D.mutation;
-    $('#big-num').textContent = lang === 'ko' ? `${m.applied}번 중 ${m.caught}번` : `${m.caught} of ${m.applied}`;
-    $('#big-en').textContent = 'broken notes refused by the checker';
-    $('#big-ko').textContent = '일부러 틀리게 만든 노트를 검사기가 거절했습니다';
-    $('#big-note').textContent = u.bigNote(Object.keys(m.mutations).length, m.weeks);
+    const keys = Object.keys(D.eval || {}).sort();
+    const e = keys.length ? D.eval[keys[keys.length - 1]] : null;
+    const a = e && e.summary && e.summary.agent;
+    const kinds = Object.keys(m.mutations).length;
+    if (a) {
+      $('#big-num').textContent = lang === 'ko' ? `${a.violations_caught_before_delivery}건` : String(a.violations_caught_before_delivery);
+      $('#big-en').textContent = 'faults written by a live model, refused before they reached a family member';
+      $('#big-ko').textContent = '실제 모델이 쓴 오류를 가족에게 닿기 전에 거절했습니다';
+      $('#big-note').textContent = lang === 'ko'
+        ? `지어낸 ${a.weeks}주 기록 중 ${a.weeks_that_needed_a_repair}주에서 모델이 쓴 문장이 거절되어 다시 쓰였습니다. 모델 없이 한 별도 시험에서는 일부러 틀리게 만든 노트 ${m.applied}개(우리가 만든 오류 ${kinds}가지) 가운데 ${m.caught}개를 검사기가 거절했습니다.`
+        : `Across ${a.weeks} invented weeks, ${a.weeks_that_needed_a_repair} needed a rewrite. Separately, with no model: ${m.applied} deliberate breakages of passing notes (${kinds} kinds of fault we wrote), ${m.caught} refused by the checker.`;
+    } else {
+      $('#big-num').textContent = lang === 'ko' ? `${m.applied}번 중 ${m.caught}번` : `${m.caught} of ${m.applied}`;
+      $('#big-en').textContent = 'broken notes refused by the checker';
+      $('#big-ko').textContent = '일부러 틀리게 만든 노트를 검사기가 거절했습니다';
+      $('#big-note').textContent = u.bigNote(kinds, m.weeks);
+    }
     const box = $('#cmp');
     box.replaceChildren();
-    const keys = Object.keys(D.eval || {});
-    if (!keys.length) return;
-    const e = D.eval[keys[0]], s = e.summary;
+    if (!e) return;
+    const s = e.summary;
     const when = (e.started || '').slice(0, 10);
     const row = (label, x, agent) => el('tr', {}, el('th', { scope: 'row', text: label }),
       el('td', { class: 'n', text: `${x.passed} ${u.of} ${x.weeks}` }),
