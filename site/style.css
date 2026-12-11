@@ -237,6 +237,7 @@ select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px
 .results .fine { margin-top: 18px; max-width: 58ch; }
 .cmp { display: grid; gap: 14px; }
 .cmp table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; background: var(--slip); border: 1px solid var(--rule); }
+.cmp-note { margin: 0; font-size: 0.875rem; color: var(--ink-2); max-width: 70ch; }
 .cmp caption { text-align: left; padding: 0 0 10px; font-size: 0.875rem; color: var(--ink-2); caption-side: top; }
 .cmp th, .cmp td { padding: 12px 14px; text-align: left; border-top: 1px solid var(--rule); }
 .cmp thead th { border-top: 0; font-weight: 600; font-size: 0.875rem; }

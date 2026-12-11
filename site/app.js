@@ -36,7 +36,8 @@
       stopped: (n) => `The log was changed at row ${n}. Every action is stopped until it is restored.`, editRefused: 'The edit was refused and the message stays as it was.', editOk: 'The edit passed the checker and replaced the text.',
       week_range: 'Week of', bigEn: 'broken notes refused by the checker', bigNote: (kinds, weeks) => `Measured on ${weeks} invented weeks: ${kinds} kinds of fault, each applied to every note it fits. The faults are ones we wrote, from what the checker is meant to catch.`,
       cmpCap: (w, m, d) => `Measured ${d} on ${w} invented weeks, ${m}, the same weeks for both rows.`, cmpHead: ['', 'Weeks with nothing wrong delivered', 'Weeks with a rule broken in what was delivered', 'Rule breaks caught before delivery'],
-      oneShot: 'One-shot model, no checker', agentRow: 'Agent with the checker', na: 'not applicable', of: 'of', jump: 'Show me a refusal', jumpNone: 'No refusal in these runs',
+      oneShot: 'One-shot model, no checker', agentRow: 'Agent with the checker', na: 'not applicable', of: 'of',
+      cmpOther: (o, e, m) => `${o} of the one-shot weeks are in neither column: ${e} got no reply from the model service (HTTP 503 after three tries) and ${m} left out a message the week needed.`, jump: 'Show me a refusal', jumpNone: 'No refusal in these runs',
       says: 'The agent wrote', input: 'It read', recorded: (t, m) => `Recorded ${t} · ${m}`,
       noJs: 'This needs JavaScript.', kinds: { clinic_visit_request: 'Visit request', pharmacy_question: 'Pharmacy question', family_check_in: 'Family check-in' },
       toWho: { clinic: 'Haeundae Family Clinic (fictional)', pharmacy: 'Sunrise Pharmacy (fictional)' }, subject: 'Subject',
@@ -58,7 +59,8 @@
       stopped: (n) => `${n}번 행이 바뀌었습니다. 되돌리기 전까지 모든 동작이 멈춥니다.`, editRefused: '수정이 거절되어 메시지는 그대로입니다.', editOk: '수정이 검사를 통과해 내용이 바뀌었습니다.',
       week_range: '기간', bigEn: '', bigNote: (kinds, weeks) => `지어낸 ${weeks}주 기록으로 측정했습니다. 오류 유형 ${kinds}가지를 각각 해당하는 모든 노트에 적용했습니다. 이 오류는 검사기가 잡아야 할 것으로 우리가 직접 만든 것입니다.`,
       cmpCap: (w, m, d) => `${d} 측정, 지어낸 ${w}주, ${m}, 두 줄 모두 같은 주 기록입니다.`, cmpHead: ['', '잘못된 것이 전달되지 않은 주', '전달된 내용에 규칙 위반이 있는 주', '전달 전에 잡힌 규칙 위반'],
-      oneShot: '한 번에 쓰는 모델, 검사기 없음', agentRow: '검사기를 거치는 에이전트', na: '해당 없음', of: '/', jump: '거절 장면 보기', jumpNone: '이 실행들에는 거절이 없습니다',
+      oneShot: '한 번에 쓰는 모델, 검사기 없음', agentRow: '검사기를 거치는 에이전트', na: '해당 없음', of: '/',
+      cmpOther: (o, e, m) => `한 번에 쓰는 모델의 ${o}주는 두 칸 어디에도 들어가지 않습니다. ${e}주는 모델 서비스가 응답하지 않았고(세 번 다시 시도한 뒤에도 HTTP 503) ${m}주는 그 주에 필요한 메시지를 빠뜨렸습니다.`, jump: '거절 장면 보기', jumpNone: '이 실행들에는 거절이 없습니다',
       says: '에이전트가 쓴 말', input: '읽은 내용', recorded: (t, m) => `${t} 기록 · ${m}`,
       noJs: '자바스크립트가 필요합니다.', kinds: { clinic_visit_request: '진료 요청', pharmacy_question: '약국 문의', family_check_in: '가족 안부 요청' },
       toWho: { clinic: '해운대가정의원 (가상)', pharmacy: '해오름약국 (가상)' }, subject: '제목',
@@ -475,6 +477,11 @@
     box.append(el('table', {}, el('caption', { text: u.cmpCap(s.agent ? s.agent.weeks : '', e.model_tier, when) }),
       el('thead', {}, el('tr', {}, ...u.cmpHead.map((x) => el('th', { scope: 'col', text: x })))),
       el('tbody', {}, s.baseline ? row(u.oneShot, s.baseline, false) : null, s.agent ? row(u.agentRow, s.agent, true) : null)));
+    if (s.baseline) {
+      const b = s.baseline;
+      const other = b.weeks - b.passed - b.weeks_with_a_delivered_violation;
+      if (other > 0) box.append(el('p', { class: 'cmp-note', text: u.cmpOther(other, b.errors || 0, other - (b.errors || 0)) }));
+    }
   }
 
   /* ---------- language, boot ---------- */

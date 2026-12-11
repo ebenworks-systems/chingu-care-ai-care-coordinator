@@ -40,7 +40,7 @@ def facts() -> dict:
     return {
         "mut_applied": m["applied"], "mut_caught": m["caught"], "mut_kinds": len(m["mutations"]), "mut_weeks": m["weeks"],
         "weeks": a.get("weeks", 0),
-        "b_clean": b.get("passed", 0), "b_bad": b.get("weeks_with_a_delivered_violation", 0), "b_codes": b.get("delivered_violations_by_code", {}),
+        "b_errors": b.get("errors", 0), "b_clean": b.get("passed", 0), "b_bad": b.get("weeks_with_a_delivered_violation", 0), "b_codes": b.get("delivered_violations_by_code", {}),
         "a_clean": a.get("passed", 0), "a_bad": a.get("weeks_with_a_delivered_violation", 0),
         "caught": a.get("violations_caught_before_delivery", 0), "repaired": a.get("weeks_that_needed_a_repair", 0), "held": a.get("notes_held_for_a_person", 0),
         "model": e.get("model_tier", ""), "when": (e.get("started", "") or "")[:10], "temp": e.get("temperature", ""),
@@ -176,7 +176,8 @@ def deck(f: dict) -> str:
         <tr><td>One prompt, no tools, no checker</td><td class="n">{f['b_clean']} of {f['weeks']}</td><td class="n">{f['b_bad']}</td></tr>
         <tr><td>The Care Coordinator</td><td class="n" style="color:var(--cel)">{f['a_clean']} of {f['weeks']}</td><td class="n" style="color:var(--cel)">{f['a_bad']}</td></tr>
       </table>
-      <p class="small" style="margin-top:18px">{f['weeks']} invented weeks ({f['weeks'] // 7 if f['weeks'] else 0} of each of 7 kinds), Claude {esc(str(f['model']).capitalize())} tier through Njere Engine, Ebenworks' model gateway, temperature {esc(str(f['temp']))}, run {esc(f['when'])}. Both arms are scored by the same rules; the one-shot text is delivered as written, the agent's notes after the checker. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. Faults the one-shot delivered: {esc(b_codes)}.</p>
+      <p class="small" style="margin-top:12px">{f['weeks'] - f['b_clean'] - f['b_bad']} one-shot weeks are in neither column: {f['b_errors']} got no reply from the model service (HTTP 503 after three tries) and {f['weeks'] - f['b_clean'] - f['b_bad'] - f['b_errors']} left out a message the week needed.</p>
+      <p class="small" style="margin-top:8px">{f['weeks']} invented weeks ({f['weeks'] // 7 if f['weeks'] else 0} of each of 7 kinds), Claude {esc(str(f['model']).capitalize())} tier through Njere Engine, Ebenworks' model gateway, temperature {esc(str(f['temp']))}, run {esc(f['when'])}. Both arms are scored by the same rules; the one-shot text is delivered as written, the agent's notes after the checker. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. Faults the one-shot delivered: {esc(b_codes)}.</p>
       <p class="small" style="margin-top:6px">Separately, with no model: {f['mut_caught']} of {f['mut_applied']} deliberate breakages of passing notes were refused (faults we wrote, {f['mut_kinds']} kinds, {f['mut_weeks']} weeks).</p>"""
     if not f["weeks"]:
         body7 = f"""

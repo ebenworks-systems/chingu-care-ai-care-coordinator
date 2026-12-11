@@ -28,7 +28,16 @@ The agent has seven tools: `read_week`, `read_medicine_log`, `read_care_plan`, `
 
 ## Measured
 
-`eval/run_eval.py` gives one model the same invented weeks twice: once as a single prompt with the rules in words, no tools and no checker, and once through the agent. Both are scored by `coordinator/scoring.py`. Run it with your own endpoint and key; the result file it writes is what the demo and the slides read.
+Same model, same invented weeks, same rules, two ways of working. Both are scored by `coordinator/scoring.py`. The one-shot arm gets the whole week in a single prompt with the rules in words, no tools and no checker, and its text counts as delivered as written. The agent arm counts what passed the checker and what entered the approval queue.
+
+| | Weeks with nothing wrong delivered | Weeks with a rule broken in what was delivered |
+|---|---|---|
+| One prompt, no tools, no checker | 9 of 28 | 15 |
+| The Care Coordinator | 28 of 28 | 0 |
+
+4 of the one-shot weeks are in neither column: 2 got no reply from the model service (HTTP 503 after three tries) and 2 left out a message the week needed.
+
+28 invented weeks (4 of each of 7 kinds), Claude Sonnet tier through Njere Engine (Ebenworks' model gateway), temperature 0.4, run 2026-12-12. What the one-shot arm delivered: ungrounded number 15, wrong language 3, claim mismatch 2, speculation 1. The agent's checker refused 40 faults across 18 weeks before anything was delivered. The result file is `eval/results/sonnet-4x7.json`; rerun it with `eval/run_eval.py`.
 
 Separately, with no model: `python3 -m coordinator.mutation` takes passing notes, breaks each in one known way (14 kinds, applied 450 times across 21 weeks) and counts the refusals: 450 of 450. The breakages are ones we wrote, from what the checker is meant to catch.
 

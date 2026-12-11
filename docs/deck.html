@@ -98,10 +98,15 @@ td.n { font:600 34px/1 var(--font); letter-spacing:-.02em }
       </div>
       <p style="margin-top:26px;max-width:960px">Try it on the demo: edit a message, approve another, then change a row of the log and watch the chain break.</p><div class="foot"><span>Human oversight</span><span>6</span></div></section><section class="slide">
       <p class="eyebrow">Measured</p>
-      <h2>The checker, tested without a model.</h2>
-      <p class="big-n" style="font:600 120px/1 var(--font);letter-spacing:-.03em;margin:8px 0 12px">450 of 450</p>
-      <p>deliberate breakages of passing notes were refused: 14 kinds of fault, applied to every note they fit across 21 invented weeks.</p>
-      <p class="small" style="margin-top:18px">The faults are ones we wrote, from what the checker is meant to catch. Run it yourself: python3 -m coordinator.mutation.</p><div class="foot"><span>Results</span><span>7</span></div></section><section class="slide">
+      <h2>Same model, same weeks, same rules: what reaches a family member.</h2>
+      <table>
+        <tr><th></th><th>Weeks with nothing wrong delivered</th><th>Weeks with a sentence no record backs</th></tr>
+        <tr><td>One prompt, no tools, no checker</td><td class="n">9 of 28</td><td class="n">15</td></tr>
+        <tr><td>The Care Coordinator</td><td class="n" style="color:var(--cel)">28 of 28</td><td class="n" style="color:var(--cel)">0</td></tr>
+      </table>
+      <p class="small" style="margin-top:12px">4 one-shot weeks are in neither column: 2 got no reply from the model service (HTTP 503 after three tries) and 2 left out a message the week needed.</p>
+      <p class="small" style="margin-top:8px">28 invented weeks (4 of each of 7 kinds), Claude Sonnet tier through Njere Engine, Ebenworks' model gateway, temperature 0.4, run 2026-12-12. Both arms are scored by the same rules; the one-shot text is delivered as written, the agent's notes after the checker. The agent's checker refused 40 faults across 18 weeks before anything was delivered. Faults the one-shot delivered: ungrounded number 15, wrong language 3, claim mismatch 2, speculation 1.</p>
+      <p class="small" style="margin-top:6px">Separately, with no model: 450 of 450 deliberate breakages of passing notes were refused (faults we wrote, 14 kinds, 21 weeks).</p><div class="foot"><span>Results</span><span>7</span></div></section><section class="slide">
       <p class="eyebrow">Why it matters</p>
       <h2>Access to care starts with a family that is told the truth.</h2>
       <div class="row">

@@ -28,6 +28,7 @@ def comparison(f: dict, e: dict) -> str:
         "| | Weeks with nothing wrong delivered | Weeks with a rule broken in what was delivered |\n|---|---|---|\n"
         f"| One prompt, no tools, no checker | {f['b_clean']} of {f['weeks']} | {f['b_bad']} |\n"
         f"| The Care Coordinator | {f['a_clean']} of {f['weeks']} | {f['a_bad']} |\n\n"
+        f"{f['weeks'] - f['b_clean'] - f['b_bad']} of the one-shot weeks are in neither column: {f['b_errors']} got no reply from the model service (HTTP 503 after three tries) and {f['weeks'] - f['b_clean'] - f['b_bad'] - f['b_errors']} left out a message the week needed.\n\n"
         f"{f['weeks']} invented weeks ({f['weeks'] // 7} of each of 7 kinds), Claude {str(f['model']).capitalize()} tier through Njere Engine (Ebenworks' model gateway), "
         f"temperature {f['temp']}, run {f['when']}. What the one-shot arm delivered: {codes}. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. "
         f"The result file is `eval/results/{file_}`; rerun it with `eval/run_eval.py`."
