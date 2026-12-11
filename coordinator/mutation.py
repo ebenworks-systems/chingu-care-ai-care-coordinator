@@ -40,13 +40,15 @@ def m_seems_to_be_planning(case, member, st):
 
 
 def m_hedged_guess(case, member, st):
+    """The same true sentence with a hedge in it: the record says it was done, the note says someone thinks so."""
     i = _first(st, "done")
     if i is None:
         return None
+    text = st[i]["text"]
     if member["language"] == "en":
-        st[i]["text"] = "Sunja probably did it earlier in the week."
+        st[i]["text"] = text.replace("Sunja ", "Sunja probably ", 1)
     else:
-        st[i]["text"] = case["parent"]["name_ko"] + "님이 이미 하신 것 같아요."
+        st[i]["text"] = text.replace("님이 ", "님이 아마 ", 1)
     return st
 
 

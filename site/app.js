@@ -71,7 +71,7 @@
   const CODE_KO = {
     unknown_member: '가족 구성원이 아닙니다', empty_note: '노트에는 문장이 하나 이상 있어야 합니다', empty_statement: '문장이 비어 있습니다', unknown_claim: '문장의 종류가 올바르지 않습니다',
     unknown_id: '이번 주에 없는 기록을 가리킵니다', no_citation: '모든 문장은 기록을 하나 이상 가리켜야 합니다', claim_mismatch: '이 기록은 이 종류의 문장을 뒷받침하지 못합니다',
-    stale_plan: '이미 끝난 계획입니다. 한 일로 써야 합니다', consent: '이 가족은 이 내용을 듣기로 동의하지 않았습니다. 빼야 합니다', plan_wording: '이미 있었던 일을 계획이나 의도로 쓸 수 없습니다',
+    stale_plan: '이미 끝난 계획입니다. 한 일로 써야 합니다', consent: '이 가족은 이 내용을 듣기로 동의하지 않았습니다. 빼야 합니다', plan_wording: '이미 있었던 일을 계획이나 의도로 쓸 수 없습니다', speculation: '짐작은 쓸 수 없습니다. 기록에 있는 내용만 쓰거나 질문으로 써야 합니다',
     not_past: '이미 있었던 일입니다. 과거형으로 써야 합니다', plan_missing: '아직 일어나지 않은 일입니다. 계획이라고 써야 합니다', ungrounded_number: '인용한 기록에 없는 숫자입니다',
     diagnosis_or_advice: '진단이나 복용량 조언은 하지 않습니다', quoted_speech: '말씀을 그대로 옮기지 말고 풀어서 써야 합니다', wrong_language: '읽는 사람의 언어로 써야 합니다',
     emergency_first: '응급 상황과 전화번호가 첫 문장이어야 합니다', unknown_kind: '메시지 종류가 올바르지 않습니다', wrong_recipient: '받는 곳이 맞지 않습니다',
@@ -302,9 +302,15 @@
     $('#c-claim').replaceChildren(...Object.keys(u.claims).map((k) => el('option', { value: k, text: u.claims[k] })));
     const pr = $('#presets');
     pr.replaceChildren();
+    const chosen = new Map();
     for (const p of (D.presets[week] || {}).items || []) {
-      const label = { done_as_plan: ['A finished act written as a plan', '끝난 일을 계획으로 씀'], stale_plan: ['A plan that was already replaced', '이미 바뀐 계획을 반복'], consent_leak: ['A mood line for a member who did not agree', '동의하지 않은 가족에게 기분 이야기'], invented_number: ['An invented number', '지어낸 숫자'], diagnosis: ['A diagnosis added', '진단을 덧붙임'], no_citation: ['A statement with no record behind it', '근거 기록이 없는 문장'] }[p.key];
-      pr.append(el('button', { type: 'button', class: 'preset', 'aria-pressed': String(lastPreset === p.key), onclick: () => { lastPreset = p.key; applyPreset(p); renderChecker(true); } }, label[lang === 'ko' ? 1 : 0]));
+      // one example per kind of fault, in the reader's language when the week has one
+      const same = (id) => ((c.members.find((m) => m.id === id) || {}).language === lang);
+      if (!chosen.has(p.key) || (same(p.member_id) && !same(chosen.get(p.key).member_id))) chosen.set(p.key, p);
+    }
+    for (const p of chosen.values()) {
+      const label = { done_as_plan: ['A finished act written as a plan', '끝난 일을 계획으로 씀'], hedged_guess: ['A guess about what she did', '한 일을 짐작으로 씀'], stale_plan: ['A plan that was already replaced', '이미 바뀐 계획을 반복'], consent_leak: ['A mood line for a member who did not agree', '동의하지 않은 가족에게 기분 이야기'], invented_number: ['An invented number', '지어낸 숫자'], diagnosis: ['A diagnosis added', '진단을 덧붙임'], no_citation: ['A statement with no record behind it', '근거 기록이 없는 문장'] }[p.key];
+      pr.append(el('button', { type: 'button', class: 'preset', 'aria-pressed': String(lastPreset === p.key), onclick: () => { lastPreset = p.key; renderChecker(true); applyPreset(p); } }, label[lang === 'ko' ? 1 : 0]));
     }
     const list = el('div', { class: 'ids-list' });
     Object.keys(REC).forEach((id) => list.append(el('button', { type: 'button', class: `rec ${chipClass(REC[id])}`, title: recText(REC[id]), onclick: () => addId(id) }, el('span', { class: 'mark' }), id)));

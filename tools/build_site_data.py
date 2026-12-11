@@ -23,6 +23,7 @@ from coordinator.verifier import verify_note  # noqa: E402
 NAMES = {"ordinary": "An ordinary week", "tablet-and-knee": "Tablet and knee", "hard-morning": "A hard morning"}
 PRESETS = [
     ("done_as_plan", "A finished act written as a plan", "m_done_as_plan"),
+    ("hedged_guess", "A guess about what she did", "m_hedged_guess"),
     ("stale_plan", "A plan that was already replaced", "m_stale_plan"),
     ("consent_leak", "A mood line for a member who did not agree", "m_consent_leak"),
     ("invented_number", "An invented number", "m_invented_number"),
@@ -60,7 +61,6 @@ def main() -> None:
                 codes = [v.code for v in verify_note(case, member["id"], copy.deepcopy(st))]
                 if codes:
                     presets[name].setdefault("items", []).append({"key": key, "label": label, "member_id": member["id"], "statements": st, "expect": codes})
-                    break
 
     out = {"names": NAMES, "cases": cases, "recordings": recordings, "presets": presets, "mutation": mutation.run()}
     for f in sorted((ROOT / "eval" / "results").glob("*.json")):
