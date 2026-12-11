@@ -110,7 +110,7 @@ def deck(f: dict) -> str:
       <p class="eyebrow">The problem</p>
       <h2>A week of a parent's life, told to a family far away.</h2>
       <div class="row" style="margin-top:6px">
-        <div class="card"><h3>Kim Sunja, 78, lives in Busan.</h3><p>Her son Daniel is in Toronto and reads English. Her daughter Ji-woo is in Seoul and reads Korean. Her clinic and her pharmacy read Korean.</p></div>
+        <div class="card"><h3>Kim Sunja, 78, is in Busan.</h3><p>Her son Daniel is in Toronto and reads English. Her daughter Ji-woo is in Seoul and reads Korean. Her clinic and her pharmacy read Korean.</p></div>
         <div class="card"><h3>One record says it was done.</h3><p><span class="tag">e-1103-3</span> Tue 3 Nov: Sunja planted the seedlings in the window boxes.</p><p style="margin-top:10px"><span class="bad">The note says she seems to be planning to plant them.</span></p></div>
       </div>
       <p style="margin-top:28px;max-width:960px">A child abroad now believes the wrong thing about their mother's day. A model can write that sentence fluently. The Care Coordinator cannot get it out.</p>""", "The problem"))
@@ -118,29 +118,29 @@ def deck(f: dict) -> str:
       <p class="eyebrow">What it does</p>
       <h2>Four steps. The agent proposes, a person decides.</h2>
       <div class="row" style="margin-top:10px">
-        <div class="card step"><b>read_week · read_medicine_log · read_care_plan</b><h3>Reads the records</h3><p>Each member sees only the categories they agreed to hear.</p></div>
+        <div class="card step"><b>Step 1</b><h3>Reads the records</h3><p>Each member sees only the categories they agreed to hear.</p></div>
         <div class="arrow">→</div>
-        <div class="card step"><b>submit_note</b><h3>Writes a note per member</h3><p>In the reader's language, every statement citing record ids.</p></div>
+        <div class="card step"><b>Step 2</b><h3>Writes a note per member</h3><p>In the reader's language, every statement citing record ids.</p></div>
         <div class="arrow">→</div>
-        <div class="card step"><b>propose_action</b><h3>Proposes messages</h3><p>To the clinic, the pharmacy or a family member. Queued, never sent.</p></div>
+        <div class="card step"><b>Step 3</b><h3>Proposes messages</h3><p>To the clinic, the pharmacy or a family member. Each one waits for a person.</p></div>
         <div class="arrow">→</div>
-        <div class="card step"><b>approve · edit · decline</b><h3>A person decides</h3><p>An edit is checked again. Approval moves a message to a simulated outbox.</p></div>
+        <div class="card step"><b>Step 4</b><h3>A person decides</h3><p>Approve, edit or decline. An edit is checked again. An approved message goes to the outbox, logged.</p></div>
       </div>
       <p class="small" style="margin-top:30px">An emergency in the week is handed to a person first, with 119 or 911 named, and routine proposals pause until it is. Chingu Care AI is not a medical device and does not replace 119 (911 in the US and Canada).</p>""", "What it does"))
     s.append(slide(4, """
       <p class="eyebrow">How it is built</p>
       <h2>The model chooses. Plain code decides what may leave.</h2>
       <div class="row" style="align-items:center">
-        <div class="card" style="flex:.8"><h3>Model</h3><p>Any tool-calling model. The recorded runs use one model, the same for both arms.</p></div>
+        <div class="card" style="flex:.8"><h3>Model</h3><p>Any AI model that can call tools. In the measured comparison both sides use the same model.</p></div>
         <div class="arrow">⇄</div>
-        <div class="card" style="flex:1.2"><h3>Toolbox, seven tools</h3><p>The consent filter, the note and message checks, the emergency rule and the finish rule all live inside the tools, not in the prompt.</p></div>
+        <div class="card" style="flex:1.2"><h3>Seven tools</h3><p>Each member's consent, the note and message checks, the emergency rule and the finish rule all live inside the tools, in code, not in the prompt.</p></div>
         <div class="arrow">→</div>
         <div class="card" style="flex:1.1;border-color:var(--cel)"><h3>Checker, no model</h3><p>Refuses with reasons. The agent rewrites. After three refusals a note is held for a person.</p></div>
       </div>
       <div class="row" style="margin-top:26px">
         <div class="card"><h3>Approval queue</h3><p>Pending, approved, edited, declined, with the reason.</p></div>
-        <div class="card"><h3>Simulated outbox</h3><p>A list in memory. Nothing leaves the process.</p></div>
-        <div class="card"><h3>Audit log</h3><p>Each row holds the SHA-256 of the row before it.</p></div>
+        <div class="card"><h3>Outbox</h3><p>Holds each approved message beside the decision that released it. Nothing goes out without one.</p></div>
+        <div class="card"><h3>Audit log</h3><p>Each entry is locked to the one before it, so any edit shows.</p></div>
       </div>""", "Architecture"))
     s.append(slide(5, """
       <p class="eyebrow">The checker</p>
@@ -174,11 +174,11 @@ def deck(f: dict) -> str:
       <h2>Same model, same weeks, same rules: what reaches a family member.</h2>
       <table>
         <tr><th></th><th>Weeks with nothing wrong delivered</th><th>Weeks with a rule broken in what was delivered</th></tr>
-        <tr><td>One prompt, no tools, no checker</td><td class="n">{f['b_clean']} of {f['weeks']}</td><td class="n">{f['b_bad']}</td></tr>
+        <tr><td>The same model with one plain prompt and no checker</td><td class="n">{f['b_clean']} of {f['weeks']}</td><td class="n">{f['b_bad']}</td></tr>
         <tr><td>The Care Coordinator</td><td class="n" style="color:var(--cel)">{f['a_clean']} of {f['weeks']}</td><td class="n" style="color:var(--cel)">{f['a_bad']}</td></tr>
       </table>
-      <p class="small" style="margin-top:10px">{f['weeks'] - f['b_clean'] - f['b_bad']} one-shot weeks are in neither column: {f['b_errors']} produced no result and {f['weeks'] - f['b_clean'] - f['b_bad'] - f['b_errors']} left out a message the week needed.</p>
-      <p class="small" style="margin-top:8px">{f['weeks']} weeks of care records ({f['weeks'] // 7 if f['weeks'] else 0} of each of 7 kinds), temperature {esc(str(f['temp']))}, run {esc(f['when'])}. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. Faults the one-shot delivered: {esc(b_codes)}.</p>
+      <p class="small" style="margin-top:10px">{f['weeks'] - f['b_clean'] - f['b_bad']} weeks of the plain prompt are in neither column: {f['b_errors']} produced no result and {f['weeks'] - f['b_clean'] - f['b_bad'] - f['b_errors']} left out a message the week needed.</p>
+      <p class="small" style="margin-top:8px">{f['weeks']} weeks of care records ({f['weeks'] // 7 if f['weeks'] else 0} of each of 7 kinds of week), run {esc(f['when'])}. The agent's checker refused {f['caught']} faults across {f['repaired']} weeks before anything was delivered. Faults the plain prompt delivered: {esc(b_codes)}.</p>
       <p class="small" style="margin-top:4px">Separately, with no model: {f['mut_caught']} of {f['mut_applied']} deliberate breakages of passing notes were refused ({f['mut_kinds']} kinds, {f['mut_weeks']} weeks).</p>"""
     if not f["weeks"]:
         body7 = f"""
@@ -192,7 +192,7 @@ def deck(f: dict) -> str:
       <p class="eyebrow">Why it matters</p>
       <h2>Access to care starts with a family that is told the truth.</h2>
       <div class="row">
-        <div class="card"><h3>Preventive care</h3><p>In the "Tablet and knee" demo week the blood-pressure check was last done 121 days ago on a 90-day cycle, and the morning tablet was missed on three days. The agent asks the clinic for a visit slot.</p></div>
+        <div class="card"><h3>Preventive care</h3><p>In the week called "Tablet and knee" the blood-pressure check was last done 121 days ago on a 90-day cycle, and the morning tablet was missed on three days. The agent asks the clinic for a visit slot.</p></div>
         <div class="card"><h3>Coordination</h3><p>The clinic and the pharmacy receive a short, checked message in Korean. The family receives a note in each member's language.</p></div>
         <div class="card"><h3>Agency</h3><p>The parent's words are paraphrased, never quoted. Nothing is sent without a family member's decision.</p></div>
       </div>
