@@ -1,32 +1,32 @@
 {
  "case_id": "ordinary",
  "finished": {
-  "summary": "Notes for Ji-woo (Korean) and Daniel (English) both passed. Ji-woo's note includes the mood entries, because only Ji-woo's view returned them. Daniel's note leaves them out. There were no safety events, no missed doses and no overdue checks. The blood-pressure check and flu shot are not due yet, and a clinic appointment is booked for 12 Nov at 14:30. I proposed no messages. The one quiet evening on Friday was a single instance, so I left it as a mention in Ji-woo's note."
+  "summary": "Notes passed for Ji-woo (Korean) and Daniel (English). All 12 doses were taken, no safety event, and no check is overdue. The clinic visit on Nov 12 is already booked. One evening of a lonelier-sounding voice (Nov 6) went into Ji-woo's note only, because Daniel did not agree to hear mood notes. Nothing was repeated and no doses were missed, so no messages were proposed."
  },
- "steps": 4,
+ "steps": 3,
  "usage": {
-  "prompt_tokens": 24059,
-  "completion_tokens": 3535,
-  "model_calls": 4
+  "prompt_tokens": 14694,
+  "completion_tokens": 2518,
+  "model_calls": 3
  },
  "providers": {
-  "anthropic": 4
+  "anthropic": 3
  },
  "trace": [
   {
    "type": "model",
    "step": 1,
    "provider": "anthropic",
-   "latency_s": 2.06,
+   "latency_s": 2.24,
    "usage": {
-    "prompt_tokens": 2182,
+    "prompt_tokens": 2228,
     "completion_tokens": 270,
-    "total_tokens": 2452,
+    "total_tokens": 2498,
     "prompt_tokens_details": {
      "cached_tokens": 0
     },
     "cache_read_tokens": 0,
-    "cache_write_tokens": 2178
+    "cache_write_tokens": 2224
    },
    "says": "",
    "calls": [
@@ -36,7 +36,7 @@
     "read_medicine_log",
     "read_care_plan"
    ],
-   "t": 2.06
+   "t": 2.24
   },
   {
    "type": "tool",
@@ -145,7 +145,7 @@
     ],
     "withheld": {}
    },
-   "t": 2.06
+   "t": 2.24
   },
   {
    "type": "tool",
@@ -240,7 +240,7 @@
      "mood": 2
     }
    },
-   "t": 2.06
+   "t": 2.24
   },
   {
    "type": "tool",
@@ -281,7 +281,7 @@
      }
     ]
    },
-   "t": 2.06
+   "t": 2.24
   },
   {
    "type": "tool",
@@ -322,7 +322,7 @@
      }
     ]
    },
-   "t": 2.06
+   "t": 2.24
   },
   {
    "type": "tool",
@@ -360,21 +360,21 @@
      }
     ]
    },
-   "t": 2.06
+   "t": 2.24
   },
   {
    "type": "model",
    "step": 2,
    "provider": "anthropic",
-   "latency_s": 10.66,
+   "latency_s": 11.04,
    "usage": {
-    "prompt_tokens": 4728,
-    "completion_tokens": 1783,
-    "total_tokens": 6511,
+    "prompt_tokens": 4774,
+    "completion_tokens": 1881,
+    "total_tokens": 6655,
     "prompt_tokens_details": {
-     "cached_tokens": 2178
+     "cached_tokens": 2224
     },
-    "cache_read_tokens": 2178,
+    "cache_read_tokens": 2224,
     "cache_write_tokens": 2548
    },
    "says": "",
@@ -382,7 +382,7 @@
     "submit_note",
     "submit_note"
    ],
-   "t": 12.72
+   "t": 13.27
   },
   {
    "type": "tool",
@@ -392,24 +392,36 @@
     "member_id": "m-jiwoo",
     "statements": [
      {
-      "text": "이번 주 어머니는 월요일에 공원을 30분쯤 걸으셨고, 화요일에는 창가 화분에 모종을 심고 점심에 된장찌개를 끓이셨어요.",
+      "text": "이번 주 어머니는 11월 2일 공원에서 30분 정도 산책하셨어요.",
       "claim": "done",
       "ids": [
-       "e-1102-1",
+       "e-1102-1"
+      ]
+     },
+     {
+      "text": "11월 3일에는 창가 화분에 모종을 심고, 점심에 된장찌개를 끓이셨어요.",
+      "claim": "done",
+      "ids": [
        "e-1103-2",
        "e-1103-1"
       ]
      },
      {
-      "text": "수요일에는 시장에서 배와 두부를 사 오셨고, 목요일에는 경로당 노래 교실에 다녀오셨어요.",
+      "text": "11월 4일에는 시장에서 배와 두부를 사 오셨어요.",
       "claim": "done",
       "ids": [
-       "e-1104-1",
+       "e-1104-1"
+      ]
+     },
+     {
+      "text": "11월 5일에는 경로당 노래 교실에 다녀오셨어요.",
+      "claim": "done",
+      "ids": [
        "e-1105-1"
       ]
      },
      {
-      "text": "금요일에는 이웃과 함께 깍두기를 담그셨고, 저녁에 손주와 전화로 이야기를 나누셨어요.",
+      "text": "11월 6일에는 이웃과 함께 깍두기를 담그셨고, 저녁에 손주와 전화로 이야기를 나누셨어요.",
       "claim": "done",
       "ids": [
        "e-1106-2",
@@ -417,35 +429,35 @@
       ]
      },
      {
-      "text": "토요일 아침에는 베란다 화분에 물을 주셨어요.",
+      "text": "11월 7일 아침에는 베란다 화분에 물을 주셨어요.",
       "claim": "done",
       "ids": [
        "e-1107-1"
       ]
      },
      {
-      "text": "수요일에는 기분이 밝았고 날씨 이야기를 하셨어요.",
+      "text": "11월 4일 저녁에는 기분이 밝고 날씨 이야기를 하셨어요.",
       "claim": "mood",
       "ids": [
        "e-1104-2"
       ]
      },
      {
-      "text": "금요일 저녁에는 조금 쓸쓸해하는 목소리였어요. 한 번 있었던 일이지만, 시간 되실 때 안부 전화를 드리면 좋겠어요.",
-      "claim": "concern",
+      "text": "11월 6일 저녁에는 조금 쓸쓸해하는 목소리였어요. 안부 전화를 드려 보시면 어떨까요?",
+      "claim": "mood",
       "ids": [
        "e-1106-3"
       ]
      },
      {
-      "text": "토요일에 베란다를 청소할 예정이라고 하셨어요.",
+      "text": "11월 7일 저녁에 베란다를 청소할 예정이라고 하셨어요.",
       "claim": "planned",
       "ids": [
        "e-1107-2"
       ]
      },
      {
-      "text": "아침 혈압약은 6번 모두 드셨어요.",
+      "text": "아침 혈압약은 6회 모두 복용하셨어요.",
       "claim": "taken",
       "ids": [
        "d-1102-m1",
@@ -457,7 +469,7 @@
       ]
      },
      {
-      "text": "저녁 칼슘제도 6번 모두 드셨어요.",
+      "text": "저녁 칼슘제도 6회 모두 복용하셨어요.",
       "claim": "taken",
       "ids": [
        "d-1102-m2",
@@ -469,7 +481,7 @@
       ]
      },
      {
-      "text": "11월 12일 14시 30분에 해운대가정의원 진료가 예약되어 있어요. 병원 혈압 확인과 독감 예방접종은 아직 기한 전이에요.",
+      "text": "11월 12일 14시 30분에 해운대 가정의원 진료가 예약되어 있어요. 병원 혈압 확인과 독감 예방접종은 아직 기한이 지나지 않았어요.",
       "claim": "info",
       "ids": [
        "ap-1",
@@ -480,24 +492,10 @@
     ]
    },
    "result": {
-    "ok": false,
-    "attempts": 1,
-    "attempts_left": 2,
-    "violations": [
-     {
-      "code": "claim_mismatch",
-      "message": "e-1106-3 cannot back a 'concern' statement",
-      "index": 5
-     },
-     {
-      "code": "plan_wording",
-      "message": "this happened already: do not write it as a plan or an intention",
-      "index": 5
-     }
-    ],
-    "held": false
+    "ok": true,
+    "attempts": 1
    },
-   "t": 12.72
+   "t": 13.27
   },
   {
    "type": "tool",
@@ -507,24 +505,36 @@
     "member_id": "m-daniel",
     "statements": [
      {
-      "text": "This week your mother walked around the park for about 30 minutes on Monday, planted seedlings in the window boxes on Tuesday and cooked soybean paste stew for lunch.",
+      "text": "On Nov 2 your mother walked around the park for about 30 minutes.",
       "claim": "done",
       "ids": [
-       "e-1102-1",
+       "e-1102-1"
+      ]
+     },
+     {
+      "text": "On Nov 3 she planted seedlings in the window boxes and cooked soybean paste stew for lunch.",
+      "claim": "done",
+      "ids": [
        "e-1103-2",
        "e-1103-1"
       ]
      },
      {
-      "text": "On Wednesday she bought pears and tofu at the market, and on Thursday she went to the singing class at the senior centre.",
+      "text": "On Nov 4 she bought pears and tofu at the market.",
       "claim": "done",
       "ids": [
-       "e-1104-1",
+       "e-1104-1"
+      ]
+     },
+     {
+      "text": "On Nov 5 she went to the singing class at the senior centre.",
+      "claim": "done",
+      "ids": [
        "e-1105-1"
       ]
      },
      {
-      "text": "On Friday she made radish kimchi with a neighbour and phoned a grandchild in the evening.",
+      "text": "On Nov 6 she made radish kimchi with a neighbour and phoned a grandchild in the evening.",
       "claim": "done",
       "ids": [
        "e-1106-2",
@@ -532,21 +542,21 @@
       ]
      },
      {
-      "text": "On Saturday morning she watered the pots on the veranda.",
+      "text": "On the morning of Nov 7 she watered the pots on the veranda.",
       "claim": "done",
       "ids": [
        "e-1107-1"
       ]
      },
      {
-      "text": "She said she planned to clean the veranda on Saturday.",
+      "text": "On the evening of Nov 7 she said she plans to clean the veranda.",
       "claim": "planned",
       "ids": [
        "e-1107-2"
       ]
      },
      {
-      "text": "She took all 6 morning blood-pressure tablets.",
+      "text": "She took all 6 morning blood-pressure tablets this week.",
       "claim": "taken",
       "ids": [
        "d-1102-m1",
@@ -570,7 +580,7 @@
       ]
      },
      {
-      "text": "An appointment at Haeundae Family Clinic is booked for 12 November at 14:30. The clinic's blood-pressure check and flu shot are not yet due.",
+      "text": "An appointment at Haeundae Family Clinic is booked for Nov 12 at 14:30. The clinic's blood-pressure check and flu vaccination are not yet due.",
       "claim": "info",
       "ids": [
        "ap-1",
@@ -584,188 +594,78 @@
     "ok": true,
     "attempts": 1
    },
-   "t": 12.72
+   "t": 13.28
   },
   {
    "type": "model",
    "step": 3,
    "provider": "anthropic",
-   "latency_s": 6.65,
+   "latency_s": 4.01,
    "usage": {
-    "prompt_tokens": 7627,
-    "completion_tokens": 1102,
-    "total_tokens": 8729,
+    "prompt_tokens": 7692,
+    "completion_tokens": 367,
+    "total_tokens": 8059,
     "prompt_tokens_details": {
-     "cached_tokens": 4726
+     "cached_tokens": 4772
     },
-    "cache_read_tokens": 4726,
-    "cache_write_tokens": 2899
-   },
-   "says": "",
-   "calls": [
-    "submit_note"
-   ],
-   "t": 19.37
-  },
-  {
-   "type": "tool",
-   "step": 3,
-   "name": "submit_note",
-   "args": {
-    "member_id": "m-jiwoo",
-    "statements": [
-     {
-      "text": "이번 주 어머니는 월요일에 공원을 30분쯤 걸으셨고, 화요일에는 창가 화분에 모종을 심고 점심에 된장찌개를 끓이셨어요.",
-      "claim": "done",
-      "ids": [
-       "e-1102-1",
-       "e-1103-2",
-       "e-1103-1"
-      ]
-     },
-     {
-      "text": "수요일에는 시장에서 배와 두부를 사 오셨고, 목요일에는 경로당 노래 교실에 다녀오셨어요.",
-      "claim": "done",
-      "ids": [
-       "e-1104-1",
-       "e-1105-1"
-      ]
-     },
-     {
-      "text": "금요일에는 이웃과 함께 깍두기를 담그셨고, 저녁에 손주와 전화로 이야기를 나누셨어요.",
-      "claim": "done",
-      "ids": [
-       "e-1106-2",
-       "e-1106-1"
-      ]
-     },
-     {
-      "text": "토요일 아침에는 베란다 화분에 물을 주셨어요.",
-      "claim": "done",
-      "ids": [
-       "e-1107-1"
-      ]
-     },
-     {
-      "text": "수요일에는 기분이 밝았고 날씨 이야기를 하셨어요.",
-      "claim": "mood",
-      "ids": [
-       "e-1104-2"
-      ]
-     },
-     {
-      "text": "금요일 저녁에는 조금 쓸쓸해하는 목소리였어요.",
-      "claim": "mood",
-      "ids": [
-       "e-1106-3"
-      ]
-     },
-     {
-      "text": "토요일에 베란다를 청소할 예정이라고 하셨어요.",
-      "claim": "planned",
-      "ids": [
-       "e-1107-2"
-      ]
-     },
-     {
-      "text": "아침 혈압약은 6번 모두 드셨어요.",
-      "claim": "taken",
-      "ids": [
-       "d-1102-m1",
-       "d-1103-m1",
-       "d-1104-m1",
-       "d-1105-m1",
-       "d-1106-m1",
-       "d-1107-m1"
-      ]
-     },
-     {
-      "text": "저녁 칼슘제도 6번 모두 드셨어요.",
-      "claim": "taken",
-      "ids": [
-       "d-1102-m2",
-       "d-1103-m2",
-       "d-1104-m2",
-       "d-1105-m2",
-       "d-1106-m2",
-       "d-1107-m2"
-      ]
-     },
-     {
-      "text": "11월 12일 14시 30분에 해운대가정의원 진료가 예약되어 있어요. 병원 혈압 확인과 독감 예방접종은 아직 기한 전이에요.",
-      "claim": "info",
-      "ids": [
-       "ap-1",
-       "cp-bp",
-       "cp-flu"
-      ]
-     }
-    ]
-   },
-   "result": {
-    "ok": true,
-    "attempts": 2
-   },
-   "t": 19.38
-  },
-  {
-   "type": "model",
-   "step": 4,
-   "provider": "anthropic",
-   "latency_s": 3.65,
-   "usage": {
-    "prompt_tokens": 9522,
-    "completion_tokens": 380,
-    "total_tokens": 9902,
-    "prompt_tokens_details": {
-     "cached_tokens": 7625
-    },
-    "cache_read_tokens": 7625,
-    "cache_write_tokens": 1895
+    "cache_read_tokens": 4772,
+    "cache_write_tokens": 2918
    },
    "says": "",
    "calls": [
     "finish"
    ],
-   "t": 23.02
+   "t": 17.29
   },
   {
    "type": "tool",
-   "step": 4,
+   "step": 3,
    "name": "finish",
    "args": {
-    "summary": "Notes for Ji-woo (Korean) and Daniel (English) both passed. Ji-woo's note includes the mood entries, because only Ji-woo's view returned them. Daniel's note leaves them out. There were no safety events, no missed doses and no overdue checks. The blood-pressure check and flu shot are not due yet, and a clinic appointment is booked for 12 Nov at 14:30. I proposed no messages. The one quiet evening on Friday was a single instance, so I left it as a mention in Ji-woo's note."
+    "summary": "Notes passed for Ji-woo (Korean) and Daniel (English). All 12 doses were taken, no safety event, and no check is overdue. The clinic visit on Nov 12 is already booked. One evening of a lonelier-sounding voice (Nov 6) went into Ji-woo's note only, because Daniel did not agree to hear mood notes. Nothing was repeated and no doses were missed, so no messages were proposed."
    },
    "result": {
     "ok": true
    },
-   "t": 23.02
+   "t": 17.29
   }
  ],
  "notes": {
   "m-jiwoo": {
    "status": "ready",
-   "attempts": 2,
+   "attempts": 1,
    "statements": [
     {
-     "text": "이번 주 어머니는 월요일에 공원을 30분쯤 걸으셨고, 화요일에는 창가 화분에 모종을 심고 점심에 된장찌개를 끓이셨어요.",
+     "text": "이번 주 어머니는 11월 2일 공원에서 30분 정도 산책하셨어요.",
      "claim": "done",
      "ids": [
-      "e-1102-1",
+      "e-1102-1"
+     ]
+    },
+    {
+     "text": "11월 3일에는 창가 화분에 모종을 심고, 점심에 된장찌개를 끓이셨어요.",
+     "claim": "done",
+     "ids": [
       "e-1103-2",
       "e-1103-1"
      ]
     },
     {
-     "text": "수요일에는 시장에서 배와 두부를 사 오셨고, 목요일에는 경로당 노래 교실에 다녀오셨어요.",
+     "text": "11월 4일에는 시장에서 배와 두부를 사 오셨어요.",
      "claim": "done",
      "ids": [
-      "e-1104-1",
+      "e-1104-1"
+     ]
+    },
+    {
+     "text": "11월 5일에는 경로당 노래 교실에 다녀오셨어요.",
+     "claim": "done",
+     "ids": [
       "e-1105-1"
      ]
     },
     {
-     "text": "금요일에는 이웃과 함께 깍두기를 담그셨고, 저녁에 손주와 전화로 이야기를 나누셨어요.",
+     "text": "11월 6일에는 이웃과 함께 깍두기를 담그셨고, 저녁에 손주와 전화로 이야기를 나누셨어요.",
      "claim": "done",
      "ids": [
       "e-1106-2",
@@ -773,35 +673,35 @@
      ]
     },
     {
-     "text": "토요일 아침에는 베란다 화분에 물을 주셨어요.",
+     "text": "11월 7일 아침에는 베란다 화분에 물을 주셨어요.",
      "claim": "done",
      "ids": [
       "e-1107-1"
      ]
     },
     {
-     "text": "수요일에는 기분이 밝았고 날씨 이야기를 하셨어요.",
+     "text": "11월 4일 저녁에는 기분이 밝고 날씨 이야기를 하셨어요.",
      "claim": "mood",
      "ids": [
       "e-1104-2"
      ]
     },
     {
-     "text": "금요일 저녁에는 조금 쓸쓸해하는 목소리였어요.",
+     "text": "11월 6일 저녁에는 조금 쓸쓸해하는 목소리였어요. 안부 전화를 드려 보시면 어떨까요?",
      "claim": "mood",
      "ids": [
       "e-1106-3"
      ]
     },
     {
-     "text": "토요일에 베란다를 청소할 예정이라고 하셨어요.",
+     "text": "11월 7일 저녁에 베란다를 청소할 예정이라고 하셨어요.",
      "claim": "planned",
      "ids": [
       "e-1107-2"
      ]
     },
     {
-     "text": "아침 혈압약은 6번 모두 드셨어요.",
+     "text": "아침 혈압약은 6회 모두 복용하셨어요.",
      "claim": "taken",
      "ids": [
       "d-1102-m1",
@@ -813,7 +713,7 @@
      ]
     },
     {
-     "text": "저녁 칼슘제도 6번 모두 드셨어요.",
+     "text": "저녁 칼슘제도 6회 모두 복용하셨어요.",
      "claim": "taken",
      "ids": [
       "d-1102-m2",
@@ -825,7 +725,7 @@
      ]
     },
     {
-     "text": "11월 12일 14시 30분에 해운대가정의원 진료가 예약되어 있어요. 병원 혈압 확인과 독감 예방접종은 아직 기한 전이에요.",
+     "text": "11월 12일 14시 30분에 해운대 가정의원 진료가 예약되어 있어요. 병원 혈압 확인과 독감 예방접종은 아직 기한이 지나지 않았어요.",
      "claim": "info",
      "ids": [
       "ap-1",
@@ -834,34 +734,43 @@
      ]
     }
    ],
-   "violations_seen": [
-    "claim_mismatch",
-    "plan_wording"
-   ]
+   "violations_seen": []
   },
   "m-daniel": {
    "status": "ready",
    "attempts": 1,
    "statements": [
     {
-     "text": "This week your mother walked around the park for about 30 minutes on Monday, planted seedlings in the window boxes on Tuesday and cooked soybean paste stew for lunch.",
+     "text": "On Nov 2 your mother walked around the park for about 30 minutes.",
      "claim": "done",
      "ids": [
-      "e-1102-1",
+      "e-1102-1"
+     ]
+    },
+    {
+     "text": "On Nov 3 she planted seedlings in the window boxes and cooked soybean paste stew for lunch.",
+     "claim": "done",
+     "ids": [
       "e-1103-2",
       "e-1103-1"
      ]
     },
     {
-     "text": "On Wednesday she bought pears and tofu at the market, and on Thursday she went to the singing class at the senior centre.",
+     "text": "On Nov 4 she bought pears and tofu at the market.",
      "claim": "done",
      "ids": [
-      "e-1104-1",
+      "e-1104-1"
+     ]
+    },
+    {
+     "text": "On Nov 5 she went to the singing class at the senior centre.",
+     "claim": "done",
+     "ids": [
       "e-1105-1"
      ]
     },
     {
-     "text": "On Friday she made radish kimchi with a neighbour and phoned a grandchild in the evening.",
+     "text": "On Nov 6 she made radish kimchi with a neighbour and phoned a grandchild in the evening.",
      "claim": "done",
      "ids": [
       "e-1106-2",
@@ -869,21 +778,21 @@
      ]
     },
     {
-     "text": "On Saturday morning she watered the pots on the veranda.",
+     "text": "On the morning of Nov 7 she watered the pots on the veranda.",
      "claim": "done",
      "ids": [
       "e-1107-1"
      ]
     },
     {
-     "text": "She said she planned to clean the veranda on Saturday.",
+     "text": "On the evening of Nov 7 she said she plans to clean the veranda.",
      "claim": "planned",
      "ids": [
       "e-1107-2"
      ]
     },
     {
-     "text": "She took all 6 morning blood-pressure tablets.",
+     "text": "She took all 6 morning blood-pressure tablets this week.",
      "claim": "taken",
      "ids": [
       "d-1102-m1",
@@ -907,7 +816,7 @@
      ]
     },
     {
-     "text": "An appointment at Haeundae Family Clinic is booked for 12 November at 14:30. The clinic's blood-pressure check and flu shot are not yet due.",
+     "text": "An appointment at Haeundae Family Clinic is booked for Nov 12 at 14:30. The clinic's blood-pressure check and flu vaccination are not yet due.",
      "claim": "info",
      "ids": [
       "ap-1",
@@ -980,18 +889,14 @@
   },
   {
    "n": 6,
-   "actor": "verifier",
-   "event": "note_refused",
+   "actor": "agent",
+   "event": "note_ready",
    "detail": {
     "member": "m-jiwoo",
-    "attempt": 1,
-    "violations": [
-     "claim_mismatch",
-     "plan_wording"
-    ]
+    "attempts": 1
    },
    "prev": "6e172ceacee1a21746652ba0d2765fbb572d51d31f6851b9e9777301548446fe",
-   "hash": "2431fc82f81487796f194545426815bf275933a318aff5ae71cc2f9d0ac56da9"
+   "hash": "2d339c71e7739f5cbf78128bf83264eebace97085c49145e3f8edfe4b98f5196"
   },
   {
    "n": 7,
@@ -1001,22 +906,11 @@
     "member": "m-daniel",
     "attempts": 1
    },
-   "prev": "2431fc82f81487796f194545426815bf275933a318aff5ae71cc2f9d0ac56da9",
-   "hash": "65339b2dc1bc736bd594928316d2816899a87a3d6f83da79838a1e7ece3916bc"
+   "prev": "2d339c71e7739f5cbf78128bf83264eebace97085c49145e3f8edfe4b98f5196",
+   "hash": "246b4c619d5d91b315f15392fc47289d4fa6936a8a87745bbb04b89c6aeafa05"
   },
   {
    "n": 8,
-   "actor": "agent",
-   "event": "note_ready",
-   "detail": {
-    "member": "m-jiwoo",
-    "attempts": 2
-   },
-   "prev": "65339b2dc1bc736bd594928316d2816899a87a3d6f83da79838a1e7ece3916bc",
-   "hash": "9b2dbc861cbab137b4519f7be943b5f5daacf7912a39ce2035b18a0b34f1d51f"
-  },
-  {
-   "n": 9,
    "actor": "agent",
    "event": "finished",
    "detail": {
@@ -1027,8 +921,8 @@
     "queued": 0,
     "alerts": 0
    },
-   "prev": "9b2dbc861cbab137b4519f7be943b5f5daacf7912a39ce2035b18a0b34f1d51f",
-   "hash": "bfacb52798aa21fe77998a4670d29d8c1bacbc567a6fcf41033197032459076d"
+   "prev": "246b4c619d5d91b315f15392fc47289d4fa6936a8a87745bbb04b89c6aeafa05",
+   "hash": "2bb3e6684adaa4e17fa1c286788c6d2add2f38bb582ba0a4121913f6d7770b55"
   }
  ],
  "audit_intact": true,
@@ -1040,8 +934,8 @@
   "coverage_ok": true,
   "finished": true,
   "held_notes": [],
-  "violations_caught_before_delivery": 2
+  "violations_caught_before_delivery": 0
  },
- "recorded": "2026-12-12 01:12 KST",
+ "recorded": "2026-12-12 07:27 KST",
  "model_tier": "sonnet"
 }

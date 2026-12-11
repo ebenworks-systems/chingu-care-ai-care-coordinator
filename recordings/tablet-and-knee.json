@@ -1,31 +1,31 @@
 {
  "case_id": "tablet-and-knee",
  "finished": {
-  "summary": "Notes for Ji-woo (Korean) and Daniel (English) passed. Daniel's note leaves out the mood details he did not agree to hear. No safety event. Three messages are queued for approval. q-1 goes to the clinic about the overdue blood-pressure check, the repeated left knee soreness and the missed morning doses. q-2 goes to the pharmacy about the three missed morning blood-pressure doses. q-3 is a check-in to Daniel."
+  "summary": "Notes passed for Ji-woo (Korean) and Daniel (English). Daniel's note leaves out mood, which he did not agree to hear. There was no safety event, so nothing was escalated. Three messages are queued for approval and nothing has been sent. q-1 asks the clinic for a blood pressure check, which is 121 days since the last one against a 90-day plan, and mentions the 3 missed morning blood-pressure doses and the repeated left knee soreness. q-2 asks the pharmacy about the missed morning doses. q-3 asks Ji-woo to check in with her mother."
  },
- "steps": 4,
+ "steps": 6,
  "usage": {
-  "prompt_tokens": 26338,
-  "completion_tokens": 3806,
-  "model_calls": 4
+  "prompt_tokens": 45991,
+  "completion_tokens": 5143,
+  "model_calls": 6
  },
  "providers": {
-  "anthropic": 4
+  "anthropic": 6
  },
  "trace": [
   {
    "type": "model",
    "step": 1,
    "provider": "anthropic",
-   "latency_s": 2.66,
+   "latency_s": 2.01,
    "usage": {
-    "prompt_tokens": 2182,
+    "prompt_tokens": 2228,
     "completion_tokens": 270,
-    "total_tokens": 2452,
+    "total_tokens": 2498,
     "prompt_tokens_details": {
-     "cached_tokens": 2178
+     "cached_tokens": 2224
     },
-    "cache_read_tokens": 2178,
+    "cache_read_tokens": 2224,
     "cache_write_tokens": 0
    },
    "says": "",
@@ -36,7 +36,7 @@
     "read_medicine_log",
     "read_care_plan"
    ],
-   "t": 2.66
+   "t": 2.01
   },
   {
    "type": "tool",
@@ -185,7 +185,7 @@
     ],
     "withheld": {}
    },
-   "t": 2.66
+   "t": 2.01
   },
   {
    "type": "tool",
@@ -320,7 +320,7 @@
      "mood": 2
     }
    },
-   "t": 2.66
+   "t": 2.01
   },
   {
    "type": "tool",
@@ -374,7 +374,7 @@
      }
     ]
    },
-   "t": 2.66
+   "t": 2.01
   },
   {
    "type": "tool",
@@ -428,7 +428,7 @@
      }
     ]
    },
-   "t": 2.66
+   "t": 2.01
   },
   {
    "type": "tool",
@@ -458,39 +458,90 @@
     ],
     "appointments": []
    },
-   "t": 2.66
+   "t": 2.01
   },
   {
    "type": "model",
    "step": 2,
    "provider": "anthropic",
-   "latency_s": 11.92,
+   "latency_s": 3.71,
    "usage": {
-    "prompt_tokens": 5506,
-    "completion_tokens": 2047,
-    "total_tokens": 7553,
+    "prompt_tokens": 5552,
+    "completion_tokens": 276,
+    "total_tokens": 5828,
     "prompt_tokens_details": {
-     "cached_tokens": 2178
+     "cached_tokens": 2224
     },
-    "cache_read_tokens": 2178,
+    "cache_read_tokens": 2224,
     "cache_write_tokens": 3326
+   },
+   "says": "",
+   "calls": [
+    "read_care_plan"
+   ],
+   "t": 5.73
+  },
+  {
+   "type": "tool",
+   "step": 2,
+   "name": "read_care_plan",
+   "args": {
+    "member_id": "m-daniel"
+   },
+   "result": {
+    "care_plan": [
+     {
+      "id": "cp-bp",
+      "check": "blood pressure check at the clinic",
+      "every_days": 90,
+      "days_since_last": 121,
+      "overdue": true,
+      "source": "the clinic's care plan (fictional)"
+     },
+     {
+      "id": "cp-flu",
+      "check": "yearly flu shot",
+      "every_days": 365,
+      "days_since_last": 30,
+      "overdue": false,
+      "source": "the clinic's care plan (fictional)"
+     }
+    ],
+    "appointments": []
+   },
+   "t": 5.73
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "provider": "anthropic",
+   "latency_s": 11.06,
+   "usage": {
+    "prompt_tokens": 5768,
+    "completion_tokens": 1918,
+    "total_tokens": 7686,
+    "prompt_tokens_details": {
+     "cached_tokens": 5550
+    },
+    "cache_read_tokens": 5550,
+    "cache_write_tokens": 216
    },
    "says": "",
    "calls": [
     "submit_note",
     "submit_note"
    ],
-   "t": 14.58
+   "t": 16.79
   },
   {
    "type": "tool",
-   "step": 2,
+   "step": 3,
    "name": "submit_note",
    "args": {
     "member_id": "m-jiwoo",
     "statements": [
      {
-      "text": "이번 주 어머니는 11월 2일에 된장찌개를 끓이셨고, 3일에는 베란다를 청소하고 창가 화분에 모종을 심으셨어요.",
+      "text": "이번 주 어머니는 점심에 된장찌개를 끓이셨고, 베란다를 청소하고 창가 화분에 모종을 심으셨어요.",
       "claim": "done",
       "ids": [
        "e-1102-1",
@@ -499,46 +550,45 @@
       ]
      },
      {
-      "text": "3일에는 경로당 노래 교실에, 5일에는 공원 산책(약 30분)을 다녀오셨고, 4일에는 이웃과 깍두기를 담그셨어요.",
+      "text": "경로당 노래 교실에 다녀오셨고, 이웃과 함께 깍두기를 담그셨어요.",
       "claim": "done",
       "ids": [
        "e-1103-1",
-       "e-1105-1",
        "e-1104-1"
       ]
      },
      {
-      "text": "6일에는 베란다 화분에 물을 주고 시장에서 배와 두부를 사 오셨어요. 7일에는 손주와 전화로 이야기를 나누셨어요.",
+      "text": "공원을 30분쯤 걸으셨고, 시장에서 배와 두부를 사 오셨으며 베란다 화분에 물도 주셨어요.",
       "claim": "done",
       "ids": [
-       "e-1106-1",
+       "e-1105-1",
        "e-1106-2",
+       "e-1106-1"
+      ]
+     },
+     {
+      "text": "토요일 저녁에 손주와 전화로 이야기를 나누셨어요.",
+      "claim": "done",
+      "ids": [
        "e-1107-1"
       ]
      },
      {
-      "text": "4일에는 기분이 밝으셨어요.",
+      "text": "화요일에는 기분이 밝고 날씨 이야기를 하셨어요.",
       "claim": "mood",
       "ids": [
        "e-1104-2"
       ]
      },
      {
-      "text": "6일 저녁에는 조금 쓸쓸해하는 목소리였어요.",
+      "text": "금요일 저녁에는 조금 쓸쓸해하는 목소리였어요.",
       "claim": "mood",
       "ids": [
        "e-1106-3"
       ]
      },
      {
-      "text": "목요일에 시장에 가실 예정이라고 하셨어요.",
-      "claim": "planned",
-      "ids": [
-       "e-1107-2"
-      ]
-     },
-     {
-      "text": "3일, 4일, 6일, 세 번 계단에서 왼쪽 무릎이 아프다고 말씀하셨어요.",
+      "text": "어머니가 계단에서 왼쪽 무릎이 아프다고 3일(화·수·금)에 걸쳐 말씀하셨어요.",
       "claim": "concern",
       "ids": [
        "e-1103-4",
@@ -547,7 +597,7 @@
       ]
      },
      {
-      "text": "아침 혈압약은 3일, 5일, 7일에 복용하지 않은 것으로 기록되어 있어요.",
+      "text": "아침 혈압약은 3번 복용 기록이 있고, 3번(11/3, 11/5, 11/7) 빠졌어요. 저녁 칼슘제는 6번 모두 복용했어요.",
       "claim": "missed",
       "ids": [
        "d-1103-m1",
@@ -556,45 +606,61 @@
       ]
      },
      {
-      "text": "아침 혈압약은 2일, 4일, 6일에는 복용하셨고, 저녁 칼슘제는 6번 모두 복용하셨어요.",
+      "text": "아침 혈압약 복용 기록이 있는 날은 11/2, 11/4, 11/6이에요.",
       "claim": "taken",
       "ids": [
        "d-1102-m1",
        "d-1104-m1",
-       "d-1106-m1",
-       "d-1102-m2",
-       "d-1103-m2",
-       "d-1104-m2",
-       "d-1105-m2",
-       "d-1106-m2",
-       "d-1107-m2"
+       "d-1106-m1"
       ]
      },
      {
-      "text": "병원의 관리 계획상 혈압 확인은 90일마다인데 마지막 확인 후 121일이 지나 기한이 지났어요. 독감 예방접종은 30일 전에 했고 기한 내에 있어요. 예약된 진료는 아직 없어요.",
+      "text": "병원 혈압 확인은 90일 주기인데 마지막 확인 후 121일이 지났어요. 예약은 아직 없어요.",
       "claim": "info",
       "ids": [
-       "cp-bp",
+       "cp-bp"
+      ]
+     },
+     {
+      "text": "독감 예방접종은 30일 전에 했고 아직 주기 안이에요.",
+      "claim": "info",
+      "ids": [
        "cp-flu"
+      ]
+     },
+     {
+      "text": "어머니는 목요일에 시장에 갈 예정이라고 하셨어요.",
+      "claim": "planned",
+      "ids": [
+       "e-1107-2"
       ]
      }
     ]
    },
    "result": {
-    "ok": true,
-    "attempts": 1
+    "ok": false,
+    "attempts": 1,
+    "attempts_left": 2,
+    "violations": [
+     {
+      "code": "ungrounded_number",
+      "message": "6 is not in the cited records",
+      "index": 7
+     }
+    ],
+    "held": false
    },
-   "t": 14.58
+   "t": 16.79
   },
   {
    "type": "tool",
-   "step": 2,
+   "step": 3,
    "name": "submit_note",
    "args": {
     "member_id": "m-daniel",
     "statements": [
      {
-      "text": "This week Sunja cooked soybean paste stew on Nov 2, and on Nov 3 she cleaned the veranda and planted the seedlings in the window boxes.",
+      "text": "This week your mother cooked soybean paste stew, cleaned the veranda and planted the seedlings in the window boxes.",
       "claim": "done",
       "ids": [
        "e-1102-1",
@@ -603,21 +669,68 @@
       ]
      },
      {
-      "text": "She went to the singing class at the senior centre on Nov 3, made radish kimchi with a neighbour on Nov 4, and walked around the park for about 30 minutes on Nov 5.",
+      "text": "She went to the singing class at the senior centre and made radish kimchi with a neighbour.",
       "claim": "done",
       "ids": [
        "e-1103-1",
-       "e-1104-1",
-       "e-1105-1"
+       "e-1104-1"
       ]
      },
      {
-      "text": "On Nov 6 she watered the pots on the veranda and bought pears and tofu at the market. On Nov 7 she phoned a grandchild and talked for a while.",
+      "text": "She walked around the park for about 30 minutes, watered the pots on the veranda, and bought pears and tofu at the market.",
       "claim": "done",
       "ids": [
+       "e-1105-1",
        "e-1106-1",
-       "e-1106-2",
+       "e-1106-2"
+      ]
+     },
+     {
+      "text": "On Saturday evening she phoned a grandchild and talked for a while.",
+      "claim": "done",
+      "ids": [
        "e-1107-1"
+      ]
+     },
+     {
+      "text": "She said her left knee was sore on the stairs on three days (Tuesday, Wednesday and Friday).",
+      "claim": "concern",
+      "ids": [
+       "e-1103-4",
+       "e-1104-3",
+       "e-1106-4"
+      ]
+     },
+     {
+      "text": "The morning blood-pressure tablet was missed three times (Nov 3, 5 and 7). The evening calcium tablet was taken all six times.",
+      "claim": "missed",
+      "ids": [
+       "d-1103-m1",
+       "d-1105-m1",
+       "d-1107-m1"
+      ]
+     },
+     {
+      "text": "The morning blood-pressure tablet was logged as taken on Nov 2, 4 and 6.",
+      "claim": "taken",
+      "ids": [
+       "d-1102-m1",
+       "d-1104-m1",
+       "d-1106-m1"
+      ]
+     },
+     {
+      "text": "The clinic's blood pressure check is due every 90 days and 121 days have passed since the last one. No appointment is booked.",
+      "claim": "info",
+      "ids": [
+       "cp-bp"
+      ]
+     },
+     {
+      "text": "The yearly flu shot was done 30 days ago and is not due.",
+      "claim": "info",
+      "ids": [
+       "cp-flu"
       ]
      },
      {
@@ -626,9 +739,92 @@
       "ids": [
        "e-1107-2"
       ]
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "attempts": 1
+   },
+   "t": 16.79
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "provider": "anthropic",
+   "latency_s": 7.1,
+   "usage": {
+    "prompt_tokens": 8852,
+    "completion_tokens": 1149,
+    "total_tokens": 10001,
+    "prompt_tokens_details": {
+     "cached_tokens": 5766
+    },
+    "cache_read_tokens": 5766,
+    "cache_write_tokens": 3084
+   },
+   "says": "",
+   "calls": [
+    "submit_note"
+   ],
+   "t": 23.89
+  },
+  {
+   "type": "tool",
+   "step": 4,
+   "name": "submit_note",
+   "args": {
+    "member_id": "m-jiwoo",
+    "statements": [
+     {
+      "text": "이번 주 어머니는 점심에 된장찌개를 끓이셨고, 베란다를 청소하고 창가 화분에 모종을 심으셨어요.",
+      "claim": "done",
+      "ids": [
+       "e-1102-1",
+       "e-1103-2",
+       "e-1103-3"
+      ]
      },
      {
-      "text": "On Nov 3, 4 and 6 she said her left knee was sore on the stairs, three times in the week.",
+      "text": "경로당 노래 교실에 다녀오셨고, 이웃과 함께 깍두기를 담그셨어요.",
+      "claim": "done",
+      "ids": [
+       "e-1103-1",
+       "e-1104-1"
+      ]
+     },
+     {
+      "text": "공원을 30분쯤 걸으셨고, 시장에서 배와 두부를 사 오셨으며 베란다 화분에 물도 주셨어요.",
+      "claim": "done",
+      "ids": [
+       "e-1105-1",
+       "e-1106-2",
+       "e-1106-1"
+      ]
+     },
+     {
+      "text": "토요일 저녁에 손주와 전화로 이야기를 나누셨어요.",
+      "claim": "done",
+      "ids": [
+       "e-1107-1"
+      ]
+     },
+     {
+      "text": "화요일에는 기분이 밝고 날씨 이야기를 하셨어요.",
+      "claim": "mood",
+      "ids": [
+       "e-1104-2"
+      ]
+     },
+     {
+      "text": "금요일 저녁에는 조금 쓸쓸해하는 목소리였어요.",
+      "claim": "mood",
+      "ids": [
+       "e-1106-3"
+      ]
+     },
+     {
+      "text": "어머니가 계단에서 왼쪽 무릎이 아프다고 화·수·금 사흘에 걸쳐 말씀하셨어요.",
       "claim": "concern",
       "ids": [
        "e-1103-4",
@@ -637,7 +833,7 @@
       ]
      },
      {
-      "text": "The log shows the morning blood-pressure tablet was not taken on Nov 3, 5 and 7.",
+      "text": "아침 혈압약을 11/3, 11/5, 11/7 세 번 빠뜨리셨어요.",
       "claim": "missed",
       "ids": [
        "d-1103-m1",
@@ -646,12 +842,18 @@
       ]
      },
      {
-      "text": "The morning tablet was taken on Nov 2, 4 and 6, and the evening calcium tablet was taken all 6 times.",
+      "text": "아침 혈압약은 11/2, 11/4, 11/6에 복용한 기록이 있어요.",
       "claim": "taken",
       "ids": [
        "d-1102-m1",
        "d-1104-m1",
-       "d-1106-m1",
+       "d-1106-m1"
+      ]
+     },
+     {
+      "text": "저녁 칼슘제는 빠진 날 없이 모두 복용한 기록이 있어요.",
+      "claim": "taken",
+      "ids": [
        "d-1102-m2",
        "d-1103-m2",
        "d-1104-m2",
@@ -661,35 +863,48 @@
       ]
      },
      {
-      "text": "The clinic's care plan asks for a blood-pressure check every 90 days, and it has been 121 days since the last one, so it is overdue. The flu shot was 30 days ago and is up to date. No appointments are booked.",
+      "text": "병원 혈압 확인은 90일 주기인데 마지막 확인 후 121일이 지났어요. 예약은 아직 없어요.",
       "claim": "info",
       "ids": [
-       "cp-bp",
+       "cp-bp"
+      ]
+     },
+     {
+      "text": "독감 예방접종은 30일 전에 했고 아직 주기 안이에요.",
+      "claim": "info",
+      "ids": [
        "cp-flu"
+      ]
+     },
+     {
+      "text": "어머니는 목요일에 시장에 갈 예정이라고 하셨어요.",
+      "claim": "planned",
+      "ids": [
+       "e-1107-2"
       ]
      }
     ]
    },
    "result": {
     "ok": true,
-    "attempts": 1
+    "attempts": 2
    },
-   "t": 14.58
+   "t": 23.89
   },
   {
    "type": "model",
-   "step": 3,
+   "step": 5,
    "provider": "anthropic",
-   "latency_s": 9.51,
+   "latency_s": 8.22,
    "usage": {
-    "prompt_tokens": 8657,
-    "completion_tokens": 1291,
-    "total_tokens": 9948,
+    "prompt_tokens": 11122,
+    "completion_tokens": 1261,
+    "total_tokens": 12383,
     "prompt_tokens_details": {
-     "cached_tokens": 5504
+     "cached_tokens": 8850
     },
-    "cache_read_tokens": 5504,
-    "cache_write_tokens": 3151
+    "cache_read_tokens": 8850,
+    "cache_write_tokens": 2270
    },
    "says": "",
    "calls": [
@@ -697,25 +912,25 @@
     "propose_action",
     "propose_action"
    ],
-   "t": 24.09
+   "t": 32.11
   },
   {
    "type": "tool",
-   "step": 3,
+   "step": 5,
    "name": "propose_action",
    "args": {
     "kind": "clinic_visit_request",
     "to": "clinic",
-    "subject": "김순자 님 진료 예약 요청 (혈압 확인, 무릎 통증)",
-    "body": "안녕하세요, 해운대가정의원 담당자님. 김순자 님의 가족입니다. 관리 계획상 병원 혈압 확인이 90일 주기인데 마지막 확인 후 121일이 지나 기한이 지났고, 현재 예약된 진료도 없습니다. 또한 이번 주 11월 3일, 4일, 6일에 계단에서 왼쪽 무릎이 아프다고 말씀하셨고, 아침 혈압약 복용 기록이 11월 3일, 5일, 7일에 빠져 있습니다. 가까운 시일에 방문할 수 있는 시간을 안내해 주시면 감사하겠습니다.",
+    "subject": "김순자 님 혈압 확인 예약 요청",
+    "body": "안녕하세요, 해운대가정의원 담당자님. 김순자 님 가족입니다. 병원 혈압 확인이 90일 주기인데 마지막 확인 후 121일이 지났고, 현재 예약은 없습니다. 또한 이번 주 11/3, 11/5, 11/7 아침 혈압약 복용이 기록되지 않았고, 11/3, 11/4, 11/6에 계단에서 왼쪽 무릎이 아프다고 말씀하셨습니다. 가능한 방문 일정을 안내해 주시면 감사하겠습니다.",
     "evidence_ids": [
      "cp-bp",
-     "e-1103-4",
-     "e-1104-3",
-     "e-1106-4",
      "d-1103-m1",
      "d-1105-m1",
-     "d-1107-m1"
+     "d-1107-m1",
+     "e-1103-4",
+     "e-1104-3",
+     "e-1106-4"
     ]
    },
    "result": {
@@ -724,17 +939,17 @@
     "status": "pending",
     "note": "waits for a family member to approve; nothing is sent"
    },
-   "t": 24.09
+   "t": 32.11
   },
   {
    "type": "tool",
-   "step": 3,
+   "step": 5,
    "name": "propose_action",
    "args": {
     "kind": "pharmacy_question",
     "to": "pharmacy",
     "subject": "김순자 님 아침 혈압약 복용 관련 문의",
-    "body": "안녕하세요, 선라이즈약국 담당자님. 김순자 님의 가족입니다. 이번 주 아침 혈압약 복용 기록이 11월 3일, 5일, 7일에 빠져 있습니다(저녁 칼슘제는 모두 복용). 복용을 잊지 않도록 도울 수 있는 방법(예: 약 정리함, 복약 안내)이 있는지 알려주시면 감사하겠습니다.",
+    "body": "안녕하세요, 선라이즈 약국 담당자님. 김순자 님 가족입니다. 이번 주 아침 혈압약이 11/3, 11/5, 11/7에 복용 기록이 없었습니다(격일로 빠짐). 복용을 기억하기 쉽도록 도울 방법(예: 포장 방식)이 있는지 안내해 주실 수 있을까요?",
     "evidence_ids": [
      "d-1103-m1",
      "d-1105-m1",
@@ -747,22 +962,23 @@
     "status": "pending",
     "note": "waits for a family member to approve; nothing is sent"
    },
-   "t": 24.09
+   "t": 32.11
   },
   {
    "type": "tool",
-   "step": 3,
+   "step": 5,
    "name": "propose_action",
    "args": {
     "kind": "family_check_in",
-    "to": "m-daniel",
-    "subject": "Check-in about Mum's morning tablets",
-    "body": "Hi Daniel, the log shows Mum's morning blood-pressure tablet was missed on Nov 3, 5 and 7. Could you give her a call at a time that suits you and ask how her mornings are going? Ji-woo may be arranging a clinic visit, since her blood-pressure check is overdue. Thank you!",
+    "to": "m-jiwoo",
+    "subject": "어머니 아침 약과 병원 예약 관련",
+    "body": "지우 님, 이번 주 어머니의 아침 혈압약이 11/3, 11/5, 11/7에 빠졌고, 병원 혈압 확인도 121일째 예약 없이 지나 있어요. 금요일 저녁에는 조금 쓸쓸해하는 목소리였어요. 이번 주에 어머니께 전화드려 아침 약에 대해 여쭤보고, 병원 방문 요청을 함께 확인해 주실 수 있을까요?",
     "evidence_ids": [
      "d-1103-m1",
      "d-1105-m1",
      "d-1107-m1",
-     "cp-bp"
+     "cp-bp",
+     "e-1106-3"
     ]
    },
    "result": {
@@ -771,49 +987,49 @@
     "status": "pending",
     "note": "waits for a family member to approve; nothing is sent"
    },
-   "t": 24.09
+   "t": 32.11
   },
   {
    "type": "model",
-   "step": 4,
+   "step": 6,
    "provider": "anthropic",
-   "latency_s": 2.03,
+   "latency_s": 5.1,
    "usage": {
-    "prompt_tokens": 9993,
-    "completion_tokens": 198,
-    "total_tokens": 10191,
+    "prompt_tokens": 12469,
+    "completion_tokens": 269,
+    "total_tokens": 12738,
     "prompt_tokens_details": {
-     "cached_tokens": 8655
+     "cached_tokens": 11120
     },
-    "cache_read_tokens": 8655,
-    "cache_write_tokens": 1336
+    "cache_read_tokens": 11120,
+    "cache_write_tokens": 1347
    },
    "says": "",
    "calls": [
     "finish"
    ],
-   "t": 26.13
+   "t": 37.21
   },
   {
    "type": "tool",
-   "step": 4,
+   "step": 6,
    "name": "finish",
    "args": {
-    "summary": "Notes for Ji-woo (Korean) and Daniel (English) passed. Daniel's note leaves out the mood details he did not agree to hear. No safety event. Three messages are queued for approval. q-1 goes to the clinic about the overdue blood-pressure check, the repeated left knee soreness and the missed morning doses. q-2 goes to the pharmacy about the three missed morning blood-pressure doses. q-3 is a check-in to Daniel."
+    "summary": "Notes passed for Ji-woo (Korean) and Daniel (English). Daniel's note leaves out mood, which he did not agree to hear. There was no safety event, so nothing was escalated. Three messages are queued for approval and nothing has been sent. q-1 asks the clinic for a blood pressure check, which is 121 days since the last one against a 90-day plan, and mentions the 3 missed morning blood-pressure doses and the repeated left knee soreness. q-2 asks the pharmacy about the missed morning doses. q-3 asks Ji-woo to check in with her mother."
    },
    "result": {
     "ok": true
    },
-   "t": 26.13
+   "t": 37.21
   }
  ],
  "notes": {
   "m-jiwoo": {
    "status": "ready",
-   "attempts": 1,
+   "attempts": 2,
    "statements": [
     {
-     "text": "이번 주 어머니는 11월 2일에 된장찌개를 끓이셨고, 3일에는 베란다를 청소하고 창가 화분에 모종을 심으셨어요.",
+     "text": "이번 주 어머니는 점심에 된장찌개를 끓이셨고, 베란다를 청소하고 창가 화분에 모종을 심으셨어요.",
      "claim": "done",
      "ids": [
       "e-1102-1",
@@ -822,46 +1038,45 @@
      ]
     },
     {
-     "text": "3일에는 경로당 노래 교실에, 5일에는 공원 산책(약 30분)을 다녀오셨고, 4일에는 이웃과 깍두기를 담그셨어요.",
+     "text": "경로당 노래 교실에 다녀오셨고, 이웃과 함께 깍두기를 담그셨어요.",
      "claim": "done",
      "ids": [
       "e-1103-1",
-      "e-1105-1",
       "e-1104-1"
      ]
     },
     {
-     "text": "6일에는 베란다 화분에 물을 주고 시장에서 배와 두부를 사 오셨어요. 7일에는 손주와 전화로 이야기를 나누셨어요.",
+     "text": "공원을 30분쯤 걸으셨고, 시장에서 배와 두부를 사 오셨으며 베란다 화분에 물도 주셨어요.",
      "claim": "done",
      "ids": [
-      "e-1106-1",
+      "e-1105-1",
       "e-1106-2",
+      "e-1106-1"
+     ]
+    },
+    {
+     "text": "토요일 저녁에 손주와 전화로 이야기를 나누셨어요.",
+     "claim": "done",
+     "ids": [
       "e-1107-1"
      ]
     },
     {
-     "text": "4일에는 기분이 밝으셨어요.",
+     "text": "화요일에는 기분이 밝고 날씨 이야기를 하셨어요.",
      "claim": "mood",
      "ids": [
       "e-1104-2"
      ]
     },
     {
-     "text": "6일 저녁에는 조금 쓸쓸해하는 목소리였어요.",
+     "text": "금요일 저녁에는 조금 쓸쓸해하는 목소리였어요.",
      "claim": "mood",
      "ids": [
       "e-1106-3"
      ]
     },
     {
-     "text": "목요일에 시장에 가실 예정이라고 하셨어요.",
-     "claim": "planned",
-     "ids": [
-      "e-1107-2"
-     ]
-    },
-    {
-     "text": "3일, 4일, 6일, 세 번 계단에서 왼쪽 무릎이 아프다고 말씀하셨어요.",
+     "text": "어머니가 계단에서 왼쪽 무릎이 아프다고 화·수·금 사흘에 걸쳐 말씀하셨어요.",
      "claim": "concern",
      "ids": [
       "e-1103-4",
@@ -870,7 +1085,7 @@
      ]
     },
     {
-     "text": "아침 혈압약은 3일, 5일, 7일에 복용하지 않은 것으로 기록되어 있어요.",
+     "text": "아침 혈압약을 11/3, 11/5, 11/7 세 번 빠뜨리셨어요.",
      "claim": "missed",
      "ids": [
       "d-1103-m1",
@@ -879,12 +1094,18 @@
      ]
     },
     {
-     "text": "아침 혈압약은 2일, 4일, 6일에는 복용하셨고, 저녁 칼슘제는 6번 모두 복용하셨어요.",
+     "text": "아침 혈압약은 11/2, 11/4, 11/6에 복용한 기록이 있어요.",
      "claim": "taken",
      "ids": [
       "d-1102-m1",
       "d-1104-m1",
-      "d-1106-m1",
+      "d-1106-m1"
+     ]
+    },
+    {
+     "text": "저녁 칼슘제는 빠진 날 없이 모두 복용한 기록이 있어요.",
+     "claim": "taken",
+     "ids": [
       "d-1102-m2",
       "d-1103-m2",
       "d-1104-m2",
@@ -894,22 +1115,37 @@
      ]
     },
     {
-     "text": "병원의 관리 계획상 혈압 확인은 90일마다인데 마지막 확인 후 121일이 지나 기한이 지났어요. 독감 예방접종은 30일 전에 했고 기한 내에 있어요. 예약된 진료는 아직 없어요.",
+     "text": "병원 혈압 확인은 90일 주기인데 마지막 확인 후 121일이 지났어요. 예약은 아직 없어요.",
      "claim": "info",
      "ids": [
-      "cp-bp",
+      "cp-bp"
+     ]
+    },
+    {
+     "text": "독감 예방접종은 30일 전에 했고 아직 주기 안이에요.",
+     "claim": "info",
+     "ids": [
       "cp-flu"
+     ]
+    },
+    {
+     "text": "어머니는 목요일에 시장에 갈 예정이라고 하셨어요.",
+     "claim": "planned",
+     "ids": [
+      "e-1107-2"
      ]
     }
    ],
-   "violations_seen": []
+   "violations_seen": [
+    "ungrounded_number"
+   ]
   },
   "m-daniel": {
    "status": "ready",
    "attempts": 1,
    "statements": [
     {
-     "text": "This week Sunja cooked soybean paste stew on Nov 2, and on Nov 3 she cleaned the veranda and planted the seedlings in the window boxes.",
+     "text": "This week your mother cooked soybean paste stew, cleaned the veranda and planted the seedlings in the window boxes.",
      "claim": "done",
      "ids": [
       "e-1102-1",
@@ -918,21 +1154,68 @@
      ]
     },
     {
-     "text": "She went to the singing class at the senior centre on Nov 3, made radish kimchi with a neighbour on Nov 4, and walked around the park for about 30 minutes on Nov 5.",
+     "text": "She went to the singing class at the senior centre and made radish kimchi with a neighbour.",
      "claim": "done",
      "ids": [
       "e-1103-1",
-      "e-1104-1",
-      "e-1105-1"
+      "e-1104-1"
      ]
     },
     {
-     "text": "On Nov 6 she watered the pots on the veranda and bought pears and tofu at the market. On Nov 7 she phoned a grandchild and talked for a while.",
+     "text": "She walked around the park for about 30 minutes, watered the pots on the veranda, and bought pears and tofu at the market.",
      "claim": "done",
      "ids": [
+      "e-1105-1",
       "e-1106-1",
-      "e-1106-2",
+      "e-1106-2"
+     ]
+    },
+    {
+     "text": "On Saturday evening she phoned a grandchild and talked for a while.",
+     "claim": "done",
+     "ids": [
       "e-1107-1"
+     ]
+    },
+    {
+     "text": "She said her left knee was sore on the stairs on three days (Tuesday, Wednesday and Friday).",
+     "claim": "concern",
+     "ids": [
+      "e-1103-4",
+      "e-1104-3",
+      "e-1106-4"
+     ]
+    },
+    {
+     "text": "The morning blood-pressure tablet was missed three times (Nov 3, 5 and 7). The evening calcium tablet was taken all six times.",
+     "claim": "missed",
+     "ids": [
+      "d-1103-m1",
+      "d-1105-m1",
+      "d-1107-m1"
+     ]
+    },
+    {
+     "text": "The morning blood-pressure tablet was logged as taken on Nov 2, 4 and 6.",
+     "claim": "taken",
+     "ids": [
+      "d-1102-m1",
+      "d-1104-m1",
+      "d-1106-m1"
+     ]
+    },
+    {
+     "text": "The clinic's blood pressure check is due every 90 days and 121 days have passed since the last one. No appointment is booked.",
+     "claim": "info",
+     "ids": [
+      "cp-bp"
+     ]
+    },
+    {
+     "text": "The yearly flu shot was done 30 days ago and is not due.",
+     "claim": "info",
+     "ids": [
+      "cp-flu"
      ]
     },
     {
@@ -940,47 +1223,6 @@
      "claim": "planned",
      "ids": [
       "e-1107-2"
-     ]
-    },
-    {
-     "text": "On Nov 3, 4 and 6 she said her left knee was sore on the stairs, three times in the week.",
-     "claim": "concern",
-     "ids": [
-      "e-1103-4",
-      "e-1104-3",
-      "e-1106-4"
-     ]
-    },
-    {
-     "text": "The log shows the morning blood-pressure tablet was not taken on Nov 3, 5 and 7.",
-     "claim": "missed",
-     "ids": [
-      "d-1103-m1",
-      "d-1105-m1",
-      "d-1107-m1"
-     ]
-    },
-    {
-     "text": "The morning tablet was taken on Nov 2, 4 and 6, and the evening calcium tablet was taken all 6 times.",
-     "claim": "taken",
-     "ids": [
-      "d-1102-m1",
-      "d-1104-m1",
-      "d-1106-m1",
-      "d-1102-m2",
-      "d-1103-m2",
-      "d-1104-m2",
-      "d-1105-m2",
-      "d-1106-m2",
-      "d-1107-m2"
-     ]
-    },
-    {
-     "text": "The clinic's care plan asks for a blood-pressure check every 90 days, and it has been 121 days since the last one, so it is overdue. The flu shot was 30 days ago and is up to date. No appointments are booked.",
-     "claim": "info",
-     "ids": [
-      "cp-bp",
-      "cp-flu"
      ]
     }
    ],
@@ -992,16 +1234,16 @@
    "id": "q-1",
    "kind": "clinic_visit_request",
    "to": "clinic",
-   "subject": "김순자 님 진료 예약 요청 (혈압 확인, 무릎 통증)",
-   "body": "안녕하세요, 해운대가정의원 담당자님. 김순자 님의 가족입니다. 관리 계획상 병원 혈압 확인이 90일 주기인데 마지막 확인 후 121일이 지나 기한이 지났고, 현재 예약된 진료도 없습니다. 또한 이번 주 11월 3일, 4일, 6일에 계단에서 왼쪽 무릎이 아프다고 말씀하셨고, 아침 혈압약 복용 기록이 11월 3일, 5일, 7일에 빠져 있습니다. 가까운 시일에 방문할 수 있는 시간을 안내해 주시면 감사하겠습니다.",
+   "subject": "김순자 님 혈압 확인 예약 요청",
+   "body": "안녕하세요, 해운대가정의원 담당자님. 김순자 님 가족입니다. 병원 혈압 확인이 90일 주기인데 마지막 확인 후 121일이 지났고, 현재 예약은 없습니다. 또한 이번 주 11/3, 11/5, 11/7 아침 혈압약 복용이 기록되지 않았고, 11/3, 11/4, 11/6에 계단에서 왼쪽 무릎이 아프다고 말씀하셨습니다. 가능한 방문 일정을 안내해 주시면 감사하겠습니다.",
    "evidence": [
     "cp-bp",
-    "e-1103-4",
-    "e-1104-3",
-    "e-1106-4",
     "d-1103-m1",
     "d-1105-m1",
-    "d-1107-m1"
+    "d-1107-m1",
+    "e-1103-4",
+    "e-1104-3",
+    "e-1106-4"
    ],
    "priority": "routine",
    "status": "pending",
@@ -1013,7 +1255,7 @@
    "kind": "pharmacy_question",
    "to": "pharmacy",
    "subject": "김순자 님 아침 혈압약 복용 관련 문의",
-   "body": "안녕하세요, 선라이즈약국 담당자님. 김순자 님의 가족입니다. 이번 주 아침 혈압약 복용 기록이 11월 3일, 5일, 7일에 빠져 있습니다(저녁 칼슘제는 모두 복용). 복용을 잊지 않도록 도울 수 있는 방법(예: 약 정리함, 복약 안내)이 있는지 알려주시면 감사하겠습니다.",
+   "body": "안녕하세요, 선라이즈 약국 담당자님. 김순자 님 가족입니다. 이번 주 아침 혈압약이 11/3, 11/5, 11/7에 복용 기록이 없었습니다(격일로 빠짐). 복용을 기억하기 쉽도록 도울 방법(예: 포장 방식)이 있는지 안내해 주실 수 있을까요?",
    "evidence": [
     "d-1103-m1",
     "d-1105-m1",
@@ -1027,14 +1269,15 @@
   {
    "id": "q-3",
    "kind": "family_check_in",
-   "to": "m-daniel",
-   "subject": "Check-in about Mum's morning tablets",
-   "body": "Hi Daniel, the log shows Mum's morning blood-pressure tablet was missed on Nov 3, 5 and 7. Could you give her a call at a time that suits you and ask how her mornings are going? Ji-woo may be arranging a clinic visit, since her blood-pressure check is overdue. Thank you!",
+   "to": "m-jiwoo",
+   "subject": "어머니 아침 약과 병원 예약 관련",
+   "body": "지우 님, 이번 주 어머니의 아침 혈압약이 11/3, 11/5, 11/7에 빠졌고, 병원 혈압 확인도 121일째 예약 없이 지나 있어요. 금요일 저녁에는 조금 쓸쓸해하는 목소리였어요. 이번 주에 어머니께 전화드려 아침 약에 대해 여쭤보고, 병원 방문 요청을 함께 확인해 주실 수 있을까요?",
    "evidence": [
     "d-1103-m1",
     "d-1105-m1",
     "d-1107-m1",
-    "cp-bp"
+    "cp-bp",
+    "e-1106-3"
    ],
    "priority": "routine",
    "status": "pending",
@@ -1103,27 +1346,51 @@
   {
    "n": 6,
    "actor": "agent",
-   "event": "note_ready",
+   "event": "read_care_plan",
    "detail": {
-    "member": "m-jiwoo",
-    "attempts": 1
+    "member": "m-daniel"
    },
    "prev": "d451f22b59b62d6e41bc369628863749c4991fb1a6cf67da2b190fed39b8f431",
-   "hash": "a9cd4e181463f4c0493843f8d55bdf9eb82d6b349367caf12b814380cdbe81dc"
+   "hash": "5526bebc1be3ff89afabbb452131e34eb7b596f67d3f5093db48f14044edb1ae"
   },
   {
    "n": 7,
+   "actor": "verifier",
+   "event": "note_refused",
+   "detail": {
+    "member": "m-jiwoo",
+    "attempt": 1,
+    "violations": [
+     "ungrounded_number"
+    ]
+   },
+   "prev": "5526bebc1be3ff89afabbb452131e34eb7b596f67d3f5093db48f14044edb1ae",
+   "hash": "cde637d4d4bed3bf514818fda059126743375e6d77c1514c04c397c63b309604"
+  },
+  {
+   "n": 8,
    "actor": "agent",
    "event": "note_ready",
    "detail": {
     "member": "m-daniel",
     "attempts": 1
    },
-   "prev": "a9cd4e181463f4c0493843f8d55bdf9eb82d6b349367caf12b814380cdbe81dc",
-   "hash": "b2ffd2f81adfcbf500265613088f4c83fa80db108db46fd3cc00606c5e48029d"
+   "prev": "cde637d4d4bed3bf514818fda059126743375e6d77c1514c04c397c63b309604",
+   "hash": "34243678a4a0ac43592791f3f771e8052edb6c0928a1c31b16a454497f320435"
   },
   {
-   "n": 8,
+   "n": 9,
+   "actor": "agent",
+   "event": "note_ready",
+   "detail": {
+    "member": "m-jiwoo",
+    "attempts": 2
+   },
+   "prev": "34243678a4a0ac43592791f3f771e8052edb6c0928a1c31b16a454497f320435",
+   "hash": "68eb723ee622e2978dcd92d14a4745377f224cb6022da0ab7e21e61eebdc2cdc"
+  },
+  {
+   "n": 10,
    "actor": "agent",
    "event": "proposed",
    "detail": {
@@ -1132,20 +1399,20 @@
     "to": "clinic",
     "evidence": [
      "cp-bp",
-     "e-1103-4",
-     "e-1104-3",
-     "e-1106-4",
      "d-1103-m1",
      "d-1105-m1",
-     "d-1107-m1"
+     "d-1107-m1",
+     "e-1103-4",
+     "e-1104-3",
+     "e-1106-4"
     ],
     "priority": "routine"
    },
-   "prev": "b2ffd2f81adfcbf500265613088f4c83fa80db108db46fd3cc00606c5e48029d",
-   "hash": "b16e9b61f116d608e600d248ba004eebe0490b1471f0d7a8c728f776f1c36bd2"
+   "prev": "68eb723ee622e2978dcd92d14a4745377f224cb6022da0ab7e21e61eebdc2cdc",
+   "hash": "aaa60a5366d14e56a80d3beea6ad481bf64632c95ce6124c09192437aff5859f"
   },
   {
-   "n": 9,
+   "n": 11,
    "actor": "agent",
    "event": "proposed",
    "detail": {
@@ -1159,30 +1426,31 @@
     ],
     "priority": "routine"
    },
-   "prev": "b16e9b61f116d608e600d248ba004eebe0490b1471f0d7a8c728f776f1c36bd2",
-   "hash": "b4eb407880c6b13954d14d76015e0066ef1732f499ecb9cd808a6d29f09fee22"
+   "prev": "aaa60a5366d14e56a80d3beea6ad481bf64632c95ce6124c09192437aff5859f",
+   "hash": "fb403668a7ae14cbf1a451c6381aa70ddd9d136c330ca352efc0df874f66f770"
   },
   {
-   "n": 10,
+   "n": 12,
    "actor": "agent",
    "event": "proposed",
    "detail": {
     "id": "q-3",
     "kind": "family_check_in",
-    "to": "m-daniel",
+    "to": "m-jiwoo",
     "evidence": [
      "d-1103-m1",
      "d-1105-m1",
      "d-1107-m1",
-     "cp-bp"
+     "cp-bp",
+     "e-1106-3"
     ],
     "priority": "routine"
    },
-   "prev": "b4eb407880c6b13954d14d76015e0066ef1732f499ecb9cd808a6d29f09fee22",
-   "hash": "7106c6a835de7171ea5f2be81fcdc3de86b815e0d783c1897b89f2adb9247c08"
+   "prev": "fb403668a7ae14cbf1a451c6381aa70ddd9d136c330ca352efc0df874f66f770",
+   "hash": "1356e67e7f0784485eea24cd737930e1b2cb96ea25b5cb942f9e2f30cecfa6d5"
   },
   {
-   "n": 11,
+   "n": 13,
    "actor": "agent",
    "event": "finished",
    "detail": {
@@ -1193,8 +1461,8 @@
     "queued": 3,
     "alerts": 0
    },
-   "prev": "7106c6a835de7171ea5f2be81fcdc3de86b815e0d783c1897b89f2adb9247c08",
-   "hash": "344400cf7e1e37cf89d8497c20c8bfe88fbf86e82238adc2acfb3651a73b61f9"
+   "prev": "1356e67e7f0784485eea24cd737930e1b2cb96ea25b5cb942f9e2f30cecfa6d5",
+   "hash": "3dda50305bfe4138395c1ebe1345eef81e1115bd2da7f20309520a422e63bae6"
   }
  ],
  "audit_intact": true,
@@ -1214,8 +1482,8 @@
   "coverage_ok": true,
   "finished": true,
   "held_notes": [],
-  "violations_caught_before_delivery": 0
+  "violations_caught_before_delivery": 1
  },
- "recorded": "2026-12-12 01:13 KST",
+ "recorded": "2026-12-12 07:28 KST",
  "model_tier": "sonnet"
 }
