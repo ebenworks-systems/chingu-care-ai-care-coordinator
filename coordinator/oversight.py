@@ -30,16 +30,29 @@ class AuditLog:
         self.entries.append(entry)
         return entry
 
-    def intact(self) -> bool:
+    @classmethod
+    def restore(cls, entries: list[dict[str, Any]]) -> "AuditLog":
+        """Rebuild a log from entries sent back by a page; nothing is trusted, `intact` and `first_break` judge it."""
+        log = cls()
+        log.entries = [dict(e) for e in entries]
+        return log
+
+    def first_break(self) -> int | None:
+        """The number of the first entry whose link or hash does not hold, or None when the chain is whole."""
         prev = "0" * 64
-        for e in self.entries:
-            body = {k: e[k] for k in ("n", "actor", "event", "detail", "prev")}
-            if e["prev"] != prev:
-                return False
-            if hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest() != e["hash"]:
-                return False
+        for i, e in enumerate(self.entries, 1):
+            try:
+                body = {k: e[k] for k in ("n", "actor", "event", "detail", "prev")}
+                ok = e["prev"] == prev and hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == e["hash"]
+            except (KeyError, TypeError):
+                ok = False
+            if not ok:
+                return i
             prev = e["hash"]
-        return True
+        return None
+
+    def intact(self) -> bool:
+        return self.first_break() is None
 
 
 class ApprovalQueue:
@@ -48,6 +61,13 @@ class ApprovalQueue:
         self.audit = audit
         self.items: list[dict[str, Any]] = []
         self.outbox: list[dict[str, Any]] = []
+
+    @classmethod
+    def restore(cls, case: dict[str, Any], items: list[dict[str, Any]], audit: AuditLog) -> "ApprovalQueue":
+        q = cls(case, audit)
+        q.items = [dict(i) for i in items]
+        q.outbox = [{**i, "sent": False, "note": "simulated: nothing leaves this project"} for i in q.items if i.get("status") == "approved"]
+        return q
 
     def propose(self, kind: str, to: str, subject: str, body: str, evidence_ids: list[str], priority: str = "routine") -> dict[str, Any]:
         item = {
